@@ -17,7 +17,10 @@ numbered sections, Appendix A, the index and the back cover. Every part has:
 
 Section 10's opcode tables, the encoding of every MC88110 instruction, are also here
 as machine-readable CSV, with a markdown view: [`OPCODES.md`](OPCODES.md). See
-[below](#the-section-10-opcode-tables).
+[below](#the-section-10-opcode-tables). Each of the 66 instruction descriptions of §10.1
+is reproduced as its own markdown file in [`instructions/`](instructions/README.md), and
+every mnemonic in `OPCODES.md` links to it. The encodings printed there were checked
+against the opcode tables. See [below](#the-section-101-instruction-descriptions).
 
 The source PDF is **not** in this repository. See the [root README](../README.md) for
 how to identify the right file.
@@ -289,11 +292,15 @@ These are recorded as `note` lines in the transcription and printed in `OPCODES.
   encodings below `0xF4000000`.
 - **Legend gaps and mislabels:**
   - Table 10-6 uses an `R` bit (26) in its register-indexed `ld` and `st` but never
-    defines it.
+    defines it. The `ld` and `st` descriptions do: 0 means the register is in the XRF,
+    1 the GRF. That is the reverse of the floating-point `R` bit (0 = GRF).
   - Table 10-3 labels its control-register fields `FCRS`, `FCRD`, `FCRS/D`, but its
     legend defines `CRS,CRD`.
   - Table 10-6's legend defines a `.s` suffix that no row uses.
   - `fstcr` is printed with both an S1 and an S2 field.
+  - **Table 10-4 and the `padds`/`psubs` pages disagree on S = 10.** The table says
+    "unsigned ± signed = **unsigned** saturation", while both description pages (10-63,
+    10-70) say "Unsigned + Signed = **Signed** Saturation".
 - **Small misprints:**
   - Table 10-7 prints `bb0` as `bbo` (Table 10-8 has it right).
   - Table 10-4's rotate legend reads `rrrr ¥ 4` for `rrrr × 4`, a Symbol-font glyph
@@ -302,6 +309,70 @@ These are recorded as `note` lines in the transcription and printed in `OPCODES.
     where the cells are six fixed bits (15–10) then the five-bit W5 (9–5).
   - The introduction to §10.2 calls its last paragraph "Instruction Encod**ings** in
     Numeric Order"; the heading says "Encoding".
+
+## The Section 10.1 instruction descriptions
+
+[`instructions/`](instructions/README.md) holds one markdown file per instruction
+description, `add.md` to `xor.md`: 66 files from the 91 pages 10-2 to 10-92. Each
+reproduces its page(s) in the printed order:
+- the operation;
+- the assembler syntax, keeping the manual's groupings such as UNSCALED / SCALED;
+- the exceptions;
+- the description, verbatim;
+- every encoding diagram under its printed category caption;
+- the field legend.
+
+The register pictures and examples are redrawn as text, and the `bcnd`/`tcnd`
+condition charts and the `ppack` table as markdown tables. Every file links to its page
+in [`13-section-10-instruction-set.pdf`](13-section-10-instruction-set.pdf).
+[`instructions/README.md`](instructions/README.md) indexes them, and `make-opcodes.py`
+regenerates that index.
+
+**How they were made.** The pages have no text layer, so each was read off 150–300 dpi
+renderings. The tesseract text was only a typing aid, and every word and every encoding
+bit was checked against the image. Six transcribers worked in parallel from one written
+brief. Spot checks of `bb1`, `st` and `padds` against the page images found them
+verbatim.
+
+**The encodings were checked against the summary tables.** Each diagram is written as an
+`encoding` block in the syntax of `opcode-tables.txt`, and
+[`check-instruction-encodings.py`](check-instruction-encodings.py) compares it with
+Tables 10-1 to 10-7:
+
+```
+66 files; description encodings: 97 identical to a summary row, 0 refine one,
+0 generalise one, 0 match none; 97 of 97 summary rows matched
+OK
+```
+
+The description pages and the opcode summary were printed and transcribed separately,
+and they agree bit for bit on all 97 encodings. The only differences are field labels:
+- `ld.u` prints its byte bit as `b`;
+- `mov` prints `T2`/`T2*` where Table 10-3 has `T2*`/`T2†`;
+- `prot` prints `S2` where Table 10-4 has `S2*`.
+
+**What the pages say that is worth knowing.** 39 files carry *Transcription notes*,
+recording what each page prints where it is wrong or disagrees with something. Among them:
+- **`bb1`** says "If the bit is **clear**, the branch is taken", copied from `bb0` and
+  contradicting its own title and Operation line.
+- **`bsr`** calls its 26-bit displacement "the 16-bit displacement".
+- **`clr`, `ext`, `extu`** repeat Table 10-5's misplaced bit ruler (15…11 over six fixed
+  bits).
+- **Illustrations that contradict their own text:**
+  - `extu` labels its source and destination registers the wrong way round.
+  - `set` draws its 5-bit field at bits 21–17 when the text says 16–20.
+  - `mak`'s example has 31-bit rows whose runs of ones do not match between source and
+    result.
+- **`tcnd`** gives its third operand as D16 instead of VEC9, and describes a `.n`
+  delayed-trap option that has no encoding bit.
+- **`prot`** describes a 6-bit "O6" immediate where the encoding has a 4-bit R field.
+- **`xmem`**'s legend defines a TY field that is not in its diagram.
+- **`st`**'s scaled-index caption says "(Signed Load)", copied from `ld`.
+- **`fstcr`**'s Operation line reads "Floating-Point Control Register ← Destination" for an
+  instruction that has no destination.
+- **`fcmp`/`fcmpu`** define the `ob` and `ou` results with "or unordered" in the text but
+  without it in the legend.
+- **`pcmp`** has unbalanced brackets in its result lines.
 
 ## Findings in the manual itself
 
@@ -319,9 +390,11 @@ These are recorded as `note` lines in the transcription and printed in `OPCODES.
 | [`verify-split.py`](verify-split.py) | Page conservation, identical page images, text layer, outline, `qpdf`/`mutool` |
 | [`instruction_pages.py`](instruction_pages.py) | First page and title of each §10.1 instruction description |
 | [`opcode-tables.txt`](opcode-tables.txt) | Hand transcription of §10.2 |
-| [`make-opcodes.py`](make-opcodes.py) | Transcription → CSVs and `OPCODES.md` |
+| [`make-opcodes.py`](make-opcodes.py) | Transcription → CSVs, `OPCODES.md` and `instructions/README.md` |
 | [`extract-llvm-encodings.py`](extract-llvm-encodings.py) | LLVM M88k backend → `llvm-m88k-encodings.csv` |
 | [`check-opcodes.py`](check-opcodes.py) | The opcode cross-checks above |
+| [`instructions/`](instructions/README.md) | The 66 §10.1 instruction descriptions as markdown |
+| [`check-instruction-encodings.py`](check-instruction-encodings.py) | Description encodings against the opcode summary |
 
 Tools: `pdftk`, poppler-utils, `tesseract`, `ocrmypdf`, `qpdf`, `mupdf-tools`, python3
 with `pypdf`; `llvm-tblgen` only to re-extract the LLVM encodings.

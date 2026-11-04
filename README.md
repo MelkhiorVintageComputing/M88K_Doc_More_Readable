@@ -16,7 +16,7 @@ here was derived from.
 
 | Directory | Manual | Parts | Also contains |
 |---|---|--:|---|
-| [`MC88110UM_88110_Users_Manual_1991_Split/`](MC88110UM_88110_Users_Manual_1991_Split/) | MC88110 Second Generation RISC Microprocessor User's Manual | 18 | rebuilt outline, OCR text layer, Section 10 opcode tables as CSV |
+| [`MC88110UM_88110_Users_Manual_1991_Split/`](MC88110UM_88110_Users_Manual_1991_Split/) | MC88110 Second Generation RISC Microprocessor User's Manual | 18 | rebuilt outline, OCR text layer, Section 10 opcode tables as CSV, instruction descriptions as markdown |
 
 ### [`MC88110UM_88110_Users_Manual_1991_Split/`](MC88110UM_88110_Users_Manual_1991_Split/README.md) — MC88110 User's Manual
 
@@ -45,6 +45,15 @@ Also here:
   - **What turned up:** three deliberate encoding overlaps (`padd`/`padds`,
     `psub`/`psubs`, `rte`/`illop`), several gaps and mislabels in the table legends, and
     one instruction, `muls`, that the LLVM backend lacks entirely.
+
+- **[`instructions/`](MC88110UM_88110_Users_Manual_1991_Split/instructions/README.md)**:
+  the 66 instruction descriptions of §10.1, one markdown file each, transcribed verbatim
+  from the page images. They cover operation, syntax, exceptions, description, encoding
+  diagrams and field legends. Every mnemonic in `OPCODES.md` links to its file. The
+  encodings printed on the description pages agree bit for bit with the summary tables
+  on all 97 encodings. 39 files note misprints on their pages: `bb1` branching "if the bit
+  is clear", for example, and illustrations in `set`, `extu` and `mak` that contradict
+  their own text.
 
 The manual itself misnumbers paragraph 9.3.4.5.3 as **9.2.4.5.3**, in both its contents
 and its body.

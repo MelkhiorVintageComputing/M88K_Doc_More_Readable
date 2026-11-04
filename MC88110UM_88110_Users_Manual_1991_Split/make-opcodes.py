@@ -26,7 +26,7 @@ DEFAULT_WIDTH = {'D': 5, 'S1': 5, 'S2': 5, 'IMM16': 16, 'SIMM16': 16}
 # PDF page of the first page of each Section 10.1 instruction description,
 # keyed by base mnemonic. Verified against the running header of each page by
 # split-mc88110um.py (the same list provides the bookmarks).
-from instruction_pages import INSTRUCTION_PAGES, PDF_PAGE_OF_10_1  # noqa: E402
+from instruction_pages import INSTRUCTIONS, INSTRUCTION_PAGES, PDF_PAGE_OF_10_1  # noqa: E402
 
 
 class Row:
@@ -129,6 +129,15 @@ def md_escape(s):
     return s.replace('|', '\\|').replace('*', '\\*').replace('[', '\\[').replace(']', '\\]')
 
 
+def md_mnemonic(r):
+    """The mnemonic, bold, linked to its Section 10.1 description file."""
+    b = r.mnemonic.split('.')[0].rstrip('[]')
+    text = '**%s**' % md_escape(r.mnemonic)
+    if os.path.exists(os.path.join(HERE, 'instructions', b + '.md')):
+        text = '[%s](instructions/%s.md)' % (text, b)
+    return text + (' (%s)' % r.qualifier if r.qualifier else '')
+
+
 def md_block(rows):
     """One markdown table for one printed block: a column per bit range,
     the ranges being the union of every row's field boundaries."""
@@ -155,9 +164,36 @@ def md_block(rows):
                     else:
                         cells.append('…')
                     break
-        label = '**%s**' % md_escape(r.mnemonic) + (' (%s)' % r.qualifier if r.qualifier else '')
-        out.append('| ' + ' | '.join([label] + cells + ['`0x%08X`' % r.mask, '`0x%08X`' % r.match]) + ' |')
+        out.append('| ' + ' | '.join([md_mnemonic(r)] + cells + ['`0x%08X`' % r.mask, '`0x%08X`' % r.match]) + ' |')
     return out
+
+
+def write_instruction_index(rows):
+    """instructions/README.md: one line per Section 10.1 description."""
+    d = os.path.join(HERE, 'instructions')
+    if not os.path.isdir(d):
+        return
+    out = ['# MC88110 instruction descriptions — Section 10.1', '',
+           'One file per instruction description of Section 10.1 of the manual, transcribed from',
+           'the page images: operation, assembler syntax, exceptions, description, encoding and',
+           'field legend. Each encoding is written as an `encoding` block in the syntax of',
+           '[`../opcode-tables.txt`](../opcode-tables.txt) and checked against the opcode summary',
+           '([`../OPCODES.md`](../OPCODES.md)) by',
+           '[`../check-instruction-encodings.py`](../check-instruction-encodings.py).',
+           'Misprints and inconsistencies found on a page are listed in that file\'s',
+           '*Transcription notes*.', '',
+           '| Instruction | Title | Printed pages | Encodings | Notes |', '|---|---|---|--:|:-:|']
+    for i, (m, page, title) in enumerate(INSTRUCTIONS):
+        end = INSTRUCTIONS[i + 1][1] - 1 if i + 1 < len(INSTRUCTIONS) else 473
+        a, b = page - PDF_PAGE_OF_10_1 + 1, end - PDF_PAGE_OF_10_1 + 1
+        text = open(os.path.join(d, m + '.md'), encoding='utf-8').read()
+        n = len(re.findall(r'^```encoding', text, re.M))
+        notes = 'yes' if '## Transcription notes' in text else ''
+        out.append('| [**%s**](%s.md) | %s | [%s](../13-section-10-instruction-set.pdf#page=%d) | %d | %s |'
+                   % (m, m, title, '10-%d' % a if a == b else '10-%d–10-%d' % (a, b), a, n, notes))
+    out.append('')
+    with open(os.path.join(d, 'README.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out))
 
 
 def main():
@@ -232,12 +268,12 @@ def main():
         # printed folio 10-N is page N of the Section 10 part
         n = pg - PDF_PAGE_OF_10_1 + 1 if pg else None
         desc = '[10-%d](13-section-10-instruction-set.pdf#page=%d)' % (n, n) if pg else '—'
-        md.append('| **%s**%s | [%s](#table-%s) | `%s` | `0x%08X` | `0x%08X` | %s |' % (
-            md_escape(r.mnemonic), ' (%s)' % r.qualifier if r.qualifier else '',
-            r.table, r.table, r.fields_str().replace('|', '\\|'), r.mask, r.match, desc))
+        md.append('| %s | [%s](#table-%s) | `%s` | `0x%08X` | `0x%08X` | %s |' % (
+            md_mnemonic(r), r.table, r.table, r.fields_str().replace('|', '\\|'), r.mask, r.match, desc))
     md.append('')
     with open(os.path.join(HERE, 'OPCODES.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md))
+    write_instruction_index(allrows)
     print('%d tables, %d rows (%d in 10-1..10-7, %d in 10-8)' % (
         len(numbered), sum(len(tables[t]['rows']) for t in numbered),
         len(allrows), len(tables['10-8']['rows'])))

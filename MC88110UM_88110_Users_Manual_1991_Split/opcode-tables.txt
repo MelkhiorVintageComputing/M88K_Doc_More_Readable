@@ -136,6 +136,7 @@ legend S2* : The nibble-wise (4-bit) rotate count is specified in bits <5:2> of 
 legend S : 00—padd, nonsaturating; 01—unsigned ± unsigned = unsigned saturation; 10—unsigned ± signed = unsigned saturation; 11—signed ± signed = signed saturation
 note The R legend prints the multiplication in "rrrr × 4" as "¥", a Symbol-font glyph substitution.
 note The S legend's 00 entry reads "padd, nonsaturating" in a field that only padds and psubs carry.
+note The S legend gives 10 as "unsigned ± signed = unsigned saturation"; the padds and psubs descriptions in 10.1 (10-63, 10-70) give 10 as "Unsigned + Signed = Signed Saturation" (resp. "Unsigned–Signed"). The two disagree.
 
 table 10-5 10-98 Bit-Field Instructions
 block
@@ -199,7 +200,7 @@ legend S : 0—Unscaled, 1—Scaled
 legend B : 0—Half-Word, 1—Byte
 legend U : 0—Lower, 1—Upper
 legend T : 0—Normal Store, 1—Store-Through Access
-note The R bit (bit 26) of the register-indexed ld and st is not defined in this table's legend; by analogy with the immediate forms it selects the general (0) or extended (1) register file.
+note The R bit (bit 26) of the register-indexed ld and st is not defined in this table's legend. The ld and st descriptions in 10.1 define it: 0—destination (source) register in XRF, 1—in GRF.
 note The legend defines CRS/CRD only implicitly: Table 10-3's legend has "CRS,CRD", this one has none.
 note The legend defines ".s" (Single-Word) although no mnemonic in the table carries it.
 
