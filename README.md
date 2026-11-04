@@ -1,12 +1,17 @@
 # Motorola 88000 documentation — split and extracted
 
-Two Motorola 88000-family user's manuals: the *MC88100 RISC Microprocessor User's
-Manual* and the *MC88110 Second Generation RISC Microprocessor User's Manual*.
+Three Motorola 88000-family user's manuals:
+- the *MC88100 RISC Microprocessor User's Manual*;
+- the *MC88200 Cache/Memory Management Unit User's Manual*, for the MC88100's companion
+  cache and MMU chip;
+- the *MC88110 Second Generation RISC Microprocessor User's Manual*.
 
 Each is broken into one PDF per section, so the parts can be opened and navigated on
-their own, with a markdown index describing every part. Each also carries:
-- its instruction-set opcode tables as machine-readable CSV;
-- every instruction description as a markdown file.
+their own, with a markdown index describing every part.
+- **The two processors** also carry their instruction-set opcode tables as
+  machine-readable CSV, and every instruction description as a markdown file.
+- **The CMMU** carries its bus timing specifications as CSV, and a write-up of how
+  software manages its caches compared with the MC88110's.
 
 A comparison of the instructions the two processors have in common is in
 [`MC88100_vs_MC88110/`](MC88100_vs_MC88110/COMPARISON.md).
@@ -23,6 +28,7 @@ here was derived from.
 | Directory | Manual | Parts | Also contains |
 |---|---|--:|---|
 | [`MC88100_RISC_Microprocessor_Users_Manual_2ed_1990_Split/`](MC88100_RISC_Microprocessor_Users_Manual_2ed_1990_Split/) | MC88100 RISC Microprocessor User's Manual, 2nd ed. | 20 | rebuilt outline, §3.5 opcode tables as CSV, §3.4 instruction descriptions as markdown |
+| [`MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/`](MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/) | MC88200 Cache/Memory Management Unit User's Manual, 2nd ed. | 17 | rebuilt outline, AC/DC specifications at 20/25/33 MHz as CSV, operations timing, software view of caches and MMU vs the MC88110 |
 | [`MC88110UM_88110_Users_Manual_1991_Split/`](MC88110UM_88110_Users_Manual_1991_Split/) | MC88110 Second Generation RISC Microprocessor User's Manual | 18 | rebuilt outline, OCR text layer, Section 10 opcode tables as CSV, instruction descriptions as markdown |
 | [`MC88100_vs_MC88110/`](MC88100_vs_MC88110/COMPARISON.md) | — | — | encoding and description differences in the common instruction subset |
 
@@ -52,6 +58,33 @@ Also here:
 - **[`instructions/`](MC88100_RISC_Microprocessor_Users_Manual_2ed_1990_Split/instructions/README.md)**:
   the 51 instruction descriptions of §3.4, one markdown file each. All 77 encodings
   printed on them agree with the summary tables. 25 files note misprints.
+
+### [`MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/`](MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/README.md) — MC88200 CMMU User's Manual
+
+The 278-page second edition (1990) as **17 PDFs**: front matter, contents, the two lists,
+the nine numbered sections, glossary, index, tab index and back cover. Like the MC88100
+manual it has an OCR text layer but no outline. It gets 387 bookmarks: 192 headings, 150
+figure and 28 table captions.
+
+Also here:
+
+- **[`ELECTRICAL.md`](MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/ELECTRICAL.md)**
+  and its CSVs: the bus timing.
+  - Every AC specification at 20 and 25 MHz from the manual, and at 33 MHz from the
+    `MC88K33EC/D` data sheet bound into the MC88100 manual: 75 specifications × 3 grades.
+  - The DC characteristics and the §6.1 cycle counts for M bus activity and cache flushes.
+  - All 231 limits agree with the sources' own text layers.
+  - **What turned up:** specifications 6, 60 and 63 do not exist, and spec 69 gains a
+    maximum at 33 MHz.
+- **[`SOFTWARE-VIEW.md`](MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/SOFTWARE-VIEW.md)**:
+  - **The CMMU's caches** are transparent to ordinary loads and stores, but software must
+    initialise them, load the block ATC, invalidate page ATC entries after page-table
+    changes, and flush wherever snooping does not reach. It does so through memory-mapped
+    command registers.
+  - **The MC88110 for comparison:** its on-chip caches and MMUs are driven by
+    `ldcr`/`stcr`, with coarser commands, software-maintained used/modified bits, an
+    optional software table search, an explicitly non-coherent instruction cache, and
+    precise MMU faults.
 
 ### [`MC88110UM_88110_Users_Manual_1991_Split/`](MC88110UM_88110_Users_Manual_1991_Split/README.md) — MC88110 User's Manual
 
@@ -127,11 +160,13 @@ derived material, place your own copies in the repository root and check them ag
 | File name | Size (bytes) | SHA-256 |
 |---|--:|---|
 | `MC88100_RISC_Microprocessor_Users_Manual_2ed_1990.pdf` | 16,667,159 | `4c45278d7170cfbb1183a813d315708dc99a1c20520115d87b825f58bf7caa98` |
+| `MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990.pdf` | 14,515,471 | `d20363b1b0d92aff4a8687ababd559d90f1676a1f3fbd04446a19774dd2f2f19` |
 | `MC88110UM_88110_Users_Manual_1991.pdf` | 53,620,044 | `0508fcb9790e103daa486254822be0390deb7469e01c34e15dd999ac86a9c857` |
 
 ```sh
 sha256sum -c <<'EOF'
 4c45278d7170cfbb1183a813d315708dc99a1c20520115d87b825f58bf7caa98  MC88100_RISC_Microprocessor_Users_Manual_2ed_1990.pdf
+d20363b1b0d92aff4a8687ababd559d90f1676a1f3fbd04446a19774dd2f2f19  MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990.pdf
 0508fcb9790e103daa486254822be0390deb7469e01c34e15dd999ac86a9c857  MC88110UM_88110_Users_Manual_1991.pdf
 EOF
 ```
@@ -141,6 +176,7 @@ Editions, for identification:
 | File | Document | Edition | Pages |
 |---|---|---|--:|
 | `MC88100_RISC_Microprocessor_Users_Manual_2ed_1990.pdf` | MC88100 RISC Microprocessor User's Manual | Second edition, © 1990, 1989 Motorola, Prentice Hall; with the `MC88K33EC/D` 33 MHz data sheet bound in; Acrobat 9 Paper Capture scan (600 dpi JBIG2 with OCR text layer, no outline) | 334 |
+| `MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990.pdf` | MC88200 Cache/Memory Management Unit User's Manual | Second edition, © 1990, 1989 Motorola, Prentice Hall (ISBN 0-13-567033-0); Acrobat 9 Paper Capture scan (600 dpi JBIG2 with OCR text layer, no outline) | 278 |
 | `MC88110UM_88110_Users_Manual_1991.pdf` | MC88110 Second Generation RISC Microprocessor User's Manual | `MC88110UM/AD`, © 1991 Motorola; scan assembled with `tumble` (600 dpi CCITT G4, no text layer) | 626 |
 
 A checksum mismatch does not necessarily mean the wrong manual: scans circulate in
@@ -150,10 +186,10 @@ line up with your copy, since every page range here was derived from the files a
 ## How it was made
 
 1. **Text.** The MC88110 scan has none, so every page was OCR'd once with `tesseract`
-   into a cache. The MC88100 scan's own text layer was used as it is.
+   into a cache. The MC88100 and MC88200 scans' own text layers were used as they are.
 2. **Section boundaries.**
    - MC88110: read off the source's per-page folio bookmarks.
-   - MC88100: read off the running footers.
+   - MC88100 and MC88200: read off the running footers.
 
    Each boundary was confirmed against the section title on its first page.
 3. **Outline.** It was rebuilt from each manual's table of contents and front-matter

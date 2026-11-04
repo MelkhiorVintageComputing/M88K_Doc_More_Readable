@@ -1,0 +1,11 @@
+table,term,definition
+6-1,SCB,simple copyback = 7 + (memory waits) + (arbitration delays)
+6-1,EM,exclusive modified
+6-1,(overhead),"the counts are minimums and do not include overhead associated with the operation, which may be up to 10 clock cycles (§6.1 text)"
+6-2,SCB,simple copyback = 7
+6-2,MW,memory wait = 1 (this is common for all but fast static RAMs)
+6-2,PIRA,normal processor IRA = 6
+6-2,IRA,internal control register access
+6-2,ATC,address translation cache
+6-2,U/M,used and/or modified bit in page descriptor
+6-2,SCR,system command register

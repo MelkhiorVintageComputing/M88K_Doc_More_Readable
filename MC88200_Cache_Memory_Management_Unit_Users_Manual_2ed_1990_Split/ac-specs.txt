@@ -1,0 +1,94 @@
+# MC88200 AC electrical specifications, transcribed from the page images.
+#
+#  20 and 25 MHz: MC88200 User's Manual, 2nd ed., Section 8 (PDF pages 252-261
+#                 of MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990.pdf)
+#  33 MHz:        data sheet MC88K33EC/D "MC88100 and MC88200 Electrical
+#                 Characteristics - 33 MHz", bound into the MC88100 manual
+#                 (PDF pages 324-327 of MC88100_RISC_Microprocessor_Users_Manual_2ed_1990.pdf)
+#
+# table | num | characteristic | unit | 20 min | 20 max | 25 min | 25 max | 33 min | 33 max
+# "-" is the manual's dash (no limit). Signal names are written without their
+# overbars; the active-low ones are listed in README.md. "CT" is the cycle time.
+# Where the two documents word a characteristic differently, the manual's
+# wording is kept and check-spec-csv.py reports the difference.
+
+clock | | Frequency of Operation (See Note 1) | MHz | 16.67 | 20 | 20.0 | 25 | 25 | 33.3
+clock | 1 | Clock Cycle Time (Measured at 0.5 VCC) | ns | 50 | 60 | 40 | 50 | 30 | 40
+clock | 2, 3 | Clock Pulse Width (Measured at 0.5 VCC) | ns | (CT/2)-1 | (CT/2)+1 | (CT/2)-1 | (CT/2)+1 | 14 | 20
+clock | 4 | Clock Rise Time (0.2 VCC to 0.8 VCC) | ns | - | 5 | - | 4 | - | 3
+clock | 5 | Clock Fall Time (0.8 VCC to 0.2 VCC) | ns | - | 5 | - | 4 | - | 3
+
+pbus | 7 | Address (Axx), S/U, R/W, DLOCK to CLK Rising (Input Setup) | ns | 3 | - | 2 | - | 2 | -
+pbus | 8 | CLK Falling to Address (Axx), S/U, R/W, DLOCK Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+pbus | 9 | Data Byte Enable (DBEx) Valid to CLK Falling (Input Setup) | ns | 15 | - | 12 | - | 10 | -
+pbus | 10 | CLK Falling to Data Byte Enable (DBEx) Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+pbus | 11 | Chip Select (PCS) Valid to CLK Falling (Input Setup) | ns | 15 | - | 12 | - | 10 | -
+pbus | 12 | CLK Falling to Chip Select (PCS) Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+pbus | 13 | Write Data In (Dxx) Valid (Write to CMMU) to CLK Falling (Input Setup) | ns | 3 | - | 2 | - | 2 | -
+pbus | 14 | CLK Rising to Write Data In (Dxx) Invalid (Write to CMMU) (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+pbus | 15 | CLK Falling to Read Data Out (Dxx) Low-Impedance (Read from CMMU) | ns | 10 | - | 8 | - | 6 | -
+pbus | 16 | CLK Falling to Read Data Out (Dxx) Valid (Read from CMMU) | ns | 10 | 20 | 8 | 16 | 6 | 12
+pbus | 17 | CLK Rising to Read Data Out (Dxx) Invalid (Output Hold) (Read from CMMU) | ns | 5 | - | 4 | - | 3 | -
+pbus | 18 | CLK Rising to Read Data Out (Dxx) High-Impedance (Read from CMMU) | ns | - | 8 | - | 6 | - | 5
+pbus | 19 | CLK Falling to Reply (Rx) Low-Impedance | ns | 10 | - | 8 | - | 6 | -
+pbus | 20 | CLK Falling to Reply (Rx) Valid | ns | 10 | 23 | 8 | 18 | 6 | 14
+pbus | 21 | CLK Falling to Reply (Rx) Invalid (Output Hold) | ns | 5 | - | 4 | - | 2 | -
+pbus | 22 | CLK Falling to Reply (Rx) High-Impedance | ns | - | 8 | - | 6 | - | 5
+pbus | 66 | CLK Rising To TM1-TM0, TR1-TR0 Valid | ns | - | 20 | - | 15 | - | 12
+pbus | 67 | CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold) | ns | 5 | - | 3 | - | 3 | -
+
+arbitration | 23 | CLK Rising to BR Valid | ns | - | 20 | - | 15 | - | 12
+arbitration | 24 | CLK Rising to BR Invalid (Output Hold) | ns | 5 | - | 4 | - | 3 | -
+arbitration | 25 | BG Valid to Clock Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+arbitration | 26 | Clock Rising to BG Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+arbitration | 27 | Clock Rising to BA Valid | ns | - | 20 | - | 15 | - | 12
+arbitration | 28 | Clock Rising to BA Invalid (Output Hold) | ns | 5 | - | 4 | - | 3 | -
+arbitration | 29 | AB Valid to Clock Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+arbitration | 30 | Clock Rising to AB Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+arbitration | 31 | BB Valid to Clock Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+arbitration | 32 | Clock Rising to BB Invalid (Input Hold) | ns | 3 | - | 2 | - | 2 | -
+arbitration | 33 | BA Valid to BB Valid | ns | 0 | 20 | 0 | 15 | 0 | 12
+
+master | 34 | CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Address Phase) | ns | 10 | - | 8 | - | 6 | -
+master | 35 | CLK Rising to AD Bus (ADxx, ADPx) Valid (Address Phase) | ns | - | 20 | - | 15 | - | 12
+master | 36 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Address Phase) | ns | 5 | - | 4 | - | 3 | -
+master | 37 | CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Address Phase) | ns | - | 8 | - | 6 | - | 5
+master | 38 | AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Read) | ns | 10 | - | 8 | - | 6 | -
+master | 39 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Read) | ns | 3 | - | 2 | - | 1 | -
+master | 40 | CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Write) | ns | 10 | - | 8 | - | 6 | -
+master | 41 | CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Write) | ns | - | 20 | - | 15 | - | 12
+master | 42 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Write) | ns | 5 | - | 4 | - | 3 | -
+master | 43 | CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Write) | ns | - | 8 | - | 6 | - | 5
+master | 44 | CLK Rising to Control (Cx, CP) Low-Impedance | ns | 10 | - | 8 | - | 6 | -
+master | 45 | CLK Rising to Control (Cx, CP) Valid | ns | - | 20 | - | 15 | - | 12
+master | 46 | CLK Rising to Control (Cx, CP) Invalid (Output Hold) | ns | 5 | - | 4 | - | 3 | -
+master | 47 | CLK Rising to Control (Cx, CP) High-Impedance | ns | - | 8 | - | 6 | - | 5
+master | 48 | System Status Valid (SSx) to CLK Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+master | 49 | CLK Rising to System Status (SSx) Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+master | 66 | CLK Rising to TM1-TM0, TR1-TR0 Valid | ns | - | 20 | - | 15 | - | 12
+master | 67 | CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold) | ns | 5 | - | 3 | - | 3 | -
+
+slave | 50 | AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Address Phase) | ns | 10 | - | 8 | - | 6 | -
+slave | 51 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Address Phase) | ns | 3 | - | 2 | - | 1 | -
+slave | 52 | CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Read from CMMU) | ns | 10 | - | 8 | - | 6 | -
+slave | 53 | CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Read from CMMU) | ns | - | 20 | - | 15 | - | 12
+slave | 54 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Read from CMMU) | ns | 5 | - | 4 | - | 3 | -
+slave | 55 | CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Read from CMMU) | ns | - | 8 | - | 6 | - | 5
+slave | 56 | AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Write to CMMU) | ns | 10 | - | 8 | - | 6 | -
+slave | 57 | CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Write to CMMU) | ns | 3 | - | 2 | - | 1 | -
+slave | 58 | Control (Cxx, CPx) Valid to CLK Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+slave | 59 | CLK Rising to Control (Cxx, CPx) Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+slave | 61 | CLK Rising to Local Status (STx) Valid | ns | - | 20 | - | 15 | - | 12
+slave | 62 | CLK Rising to Local Status (STx) Invalid (Output Hold) | ns | 5 | - | 4 | - | 3 | -
+slave | 64 | System Status (SSx) Valid to CLK Rising (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+slave | 65 | CLK Rising to System Status (SSx) Invalid (Input Hold) | ns | 3 | - | 2 | - | 1 | -
+
+misc | 68 | RST, PLLEN, Input Transition Time | ns | - | 10 | - | 10 | - | 6
+misc | 69 | RST, PCE, MCE, SRAMMODE Valid to Clock Falling (Input Setup) (see Note 1) | ns | 10 | - | 8 | - | 5 | 15
+misc | 70 | TR1-TR0, TM0, ST3-ST0 Valid to CLK Falling (Input Setup) | ns | 10 | - | 8 | - | 6 | -
+misc | 71 | CLK Falling to TR1-TR0, TM0, ST3-ST0 (Input Hold) Invalid | ns | 10 | - | 8 | - | 6 | -
+misc | 72 | CLK Rising to TR1-TR0, TM0, ST3-ST0 Low Impedance | ns | - | 10 | - | 8 | - | 6
+misc | 73 | TR1-TR0 Valid to CLK Falling (Input Setup-SRAMMODE) | ns | 10 | - | 8 | - | 6 | -
+misc | 74 | CLK Falling to TR1-TR0 Invalid (Input Hold-SRAMMODE) | ns | 10 | - | 8 | - | 6 | -
+misc | 75 | CLK Falling to ERR Valid | ns | 0 | 10 | 0 | 8 | 0 | 6
+misc | 76 | CLK Rising to ERR Negated | ns | 5 | 15 | 4 | 12 | 3 | 10

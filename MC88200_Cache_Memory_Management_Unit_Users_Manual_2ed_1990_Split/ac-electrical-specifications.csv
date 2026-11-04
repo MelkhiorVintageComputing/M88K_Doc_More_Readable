@@ -1,0 +1,226 @@
+section,table,spec,characteristic,grade_mhz,min,max,unit,source
+8.4,AC Electrical Specifications - Clock Input,,Frequency of Operation (See Note 1),20,16.67,20,MHz,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,,Frequency of Operation (See Note 1),25,20.0,25,MHz,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,,Frequency of Operation (See Note 1),33,25,33.3,MHz,MC88K33EC/D p. 5
+8.4,AC Electrical Specifications - Clock Input,1,Clock Cycle Time (Measured at 0.5 VCC),20,50,60,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,1,Clock Cycle Time (Measured at 0.5 VCC),25,40,50,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,1,Clock Cycle Time (Measured at 0.5 VCC),33,30,40,ns,MC88K33EC/D p. 5
+8.4,AC Electrical Specifications - Clock Input,"2, 3",Clock Pulse Width (Measured at 0.5 VCC),20,(CT/2)-1,(CT/2)+1,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,"2, 3",Clock Pulse Width (Measured at 0.5 VCC),25,(CT/2)-1,(CT/2)+1,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,"2, 3",Clock Pulse Width (Measured at 0.5 VCC),33,14,20,ns,MC88K33EC/D p. 5
+8.4,AC Electrical Specifications - Clock Input,4,Clock Rise Time (0.2 VCC to 0.8 VCC),20,,5,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,4,Clock Rise Time (0.2 VCC to 0.8 VCC),25,,4,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,4,Clock Rise Time (0.2 VCC to 0.8 VCC),33,,3,ns,MC88K33EC/D p. 5
+8.4,AC Electrical Specifications - Clock Input,5,Clock Fall Time (0.8 VCC to 0.2 VCC),20,,5,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,5,Clock Fall Time (0.8 VCC to 0.2 VCC),25,,4,ns,MC88200 UM §8.4 p. 8-3
+8.4,AC Electrical Specifications - Clock Input,5,Clock Fall Time (0.8 VCC to 0.2 VCC),33,,3,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,7,"Address (Axx), S/U, R/W, DLOCK to CLK Rising (Input Setup)",20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,7,"Address (Axx), S/U, R/W, DLOCK to CLK Rising (Input Setup)",25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,7,"Address (Axx), S/U, R/W, DLOCK to CLK Rising (Input Setup)",33,2,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,8,"CLK Falling to Address (Axx), S/U, R/W, DLOCK Invalid (Input Hold)",20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,8,"CLK Falling to Address (Axx), S/U, R/W, DLOCK Invalid (Input Hold)",25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,8,"CLK Falling to Address (Axx), S/U, R/W, DLOCK Invalid (Input Hold)",33,1,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,9,Data Byte Enable (DBEx) Valid to CLK Falling (Input Setup),20,15,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,9,Data Byte Enable (DBEx) Valid to CLK Falling (Input Setup),25,12,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,9,Data Byte Enable (DBEx) Valid to CLK Falling (Input Setup),33,10,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,10,CLK Falling to Data Byte Enable (DBEx) Invalid (Input Hold),20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,10,CLK Falling to Data Byte Enable (DBEx) Invalid (Input Hold),25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,10,CLK Falling to Data Byte Enable (DBEx) Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,11,Chip Select (PCS) Valid to CLK Falling (Input Setup),20,15,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,11,Chip Select (PCS) Valid to CLK Falling (Input Setup),25,12,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,11,Chip Select (PCS) Valid to CLK Falling (Input Setup),33,10,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,12,CLK Falling to Chip Select (PCS) Invalid (Input Hold),20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,12,CLK Falling to Chip Select (PCS) Invalid (Input Hold),25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,12,CLK Falling to Chip Select (PCS) Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,13,Write Data In (Dxx) Valid (Write to CMMU) to CLK Falling (Input Setup),20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,13,Write Data In (Dxx) Valid (Write to CMMU) to CLK Falling (Input Setup),25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,13,Write Data In (Dxx) Valid (Write to CMMU) to CLK Falling (Input Setup),33,2,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,14,CLK Rising to Write Data In (Dxx) Invalid (Write to CMMU) (Input Hold),20,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,14,CLK Rising to Write Data In (Dxx) Invalid (Write to CMMU) (Input Hold),25,2,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,14,CLK Rising to Write Data In (Dxx) Invalid (Write to CMMU) (Input Hold),33,1,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,15,CLK Falling to Read Data Out (Dxx) Low-Impedance (Read from CMMU),20,10,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,15,CLK Falling to Read Data Out (Dxx) Low-Impedance (Read from CMMU),25,8,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,15,CLK Falling to Read Data Out (Dxx) Low-Impedance (Read from CMMU),33,6,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,16,CLK Falling to Read Data Out (Dxx) Valid (Read from CMMU),20,10,20,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,16,CLK Falling to Read Data Out (Dxx) Valid (Read from CMMU),25,8,16,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,16,CLK Falling to Read Data Out (Dxx) Valid (Read from CMMU),33,6,12,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,17,CLK Rising to Read Data Out (Dxx) Invalid (Output Hold) (Read from CMMU),20,5,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,17,CLK Rising to Read Data Out (Dxx) Invalid (Output Hold) (Read from CMMU),25,4,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,17,CLK Rising to Read Data Out (Dxx) Invalid (Output Hold) (Read from CMMU),33,3,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,18,CLK Rising to Read Data Out (Dxx) High-Impedance (Read from CMMU),20,,8,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,18,CLK Rising to Read Data Out (Dxx) High-Impedance (Read from CMMU),25,,6,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,18,CLK Rising to Read Data Out (Dxx) High-Impedance (Read from CMMU),33,,5,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,19,CLK Falling to Reply (Rx) Low-Impedance,20,10,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,19,CLK Falling to Reply (Rx) Low-Impedance,25,8,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,19,CLK Falling to Reply (Rx) Low-Impedance,33,6,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,20,CLK Falling to Reply (Rx) Valid,20,10,23,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,20,CLK Falling to Reply (Rx) Valid,25,8,18,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,20,CLK Falling to Reply (Rx) Valid,33,6,14,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,21,CLK Falling to Reply (Rx) Invalid (Output Hold),20,5,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,21,CLK Falling to Reply (Rx) Invalid (Output Hold),25,4,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,21,CLK Falling to Reply (Rx) Invalid (Output Hold),33,2,,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,22,CLK Falling to Reply (Rx) High-Impedance,20,,8,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,22,CLK Falling to Reply (Rx) High-Impedance,25,,6,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,22,CLK Falling to Reply (Rx) High-Impedance,33,,5,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,66,"CLK Rising To TM1-TM0, TR1-TR0 Valid",20,,20,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,66,"CLK Rising To TM1-TM0, TR1-TR0 Valid",25,,15,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,66,"CLK Rising To TM1-TM0, TR1-TR0 Valid",33,,12,ns,MC88K33EC/D p. 5
+8.5,P Bus AC Specifications,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",20,5,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",25,3,,ns,MC88200 UM §8.5 p. 8-4
+8.5,P Bus AC Specifications,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",33,3,,ns,MC88K33EC/D p. 5
+8.6,M Bus AC Specifications: M Bus Arbitration,23,CLK Rising to BR Valid,20,,20,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,23,CLK Rising to BR Valid,25,,15,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,23,CLK Rising to BR Valid,33,,12,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,24,CLK Rising to BR Invalid (Output Hold),20,5,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,24,CLK Rising to BR Invalid (Output Hold),25,4,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,24,CLK Rising to BR Invalid (Output Hold),33,3,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,25,BG Valid to Clock Rising (Input Setup),20,10,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,25,BG Valid to Clock Rising (Input Setup),25,8,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,25,BG Valid to Clock Rising (Input Setup),33,6,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,26,Clock Rising to BG Invalid (Input Hold),20,3,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,26,Clock Rising to BG Invalid (Input Hold),25,2,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,26,Clock Rising to BG Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,27,Clock Rising to BA Valid,20,,20,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,27,Clock Rising to BA Valid,25,,15,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,27,Clock Rising to BA Valid,33,,12,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,28,Clock Rising to BA Invalid (Output Hold),20,5,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,28,Clock Rising to BA Invalid (Output Hold),25,4,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,28,Clock Rising to BA Invalid (Output Hold),33,3,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,29,AB Valid to Clock Rising (Input Setup),20,10,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,29,AB Valid to Clock Rising (Input Setup),25,8,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,29,AB Valid to Clock Rising (Input Setup),33,6,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,30,Clock Rising to AB Invalid (Input Hold),20,3,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,30,Clock Rising to AB Invalid (Input Hold),25,2,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,30,Clock Rising to AB Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,31,BB Valid to Clock Rising (Input Setup),20,10,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,31,BB Valid to Clock Rising (Input Setup),25,8,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,31,BB Valid to Clock Rising (Input Setup),33,6,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,32,Clock Rising to BB Invalid (Input Hold),20,3,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,32,Clock Rising to BB Invalid (Input Hold),25,2,,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,32,Clock Rising to BB Invalid (Input Hold),33,2,,ns,MC88K33EC/D p. 6
+8.6,M Bus AC Specifications: M Bus Arbitration,33,BA Valid to BB Valid,20,0,20,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,33,BA Valid to BB Valid,25,0,15,ns,MC88200 UM §8.6 p. 8-6
+8.6,M Bus AC Specifications: M Bus Arbitration,33,BA Valid to BB Valid,33,0,12,ns,MC88K33EC/D p. 6
+8.7,M Bus AC Specifications: M Bus Master,34,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Address Phase)",20,10,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,34,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Address Phase)",25,8,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,34,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Address Phase)",33,6,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,35,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Address Phase)",20,,20,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,35,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Address Phase)",25,,15,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,35,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Address Phase)",33,,12,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,36,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Address Phase)",20,5,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,36,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Address Phase)",25,4,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,36,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Address Phase)",33,3,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,37,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Address Phase)",20,,8,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,37,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Address Phase)",25,,6,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,37,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Address Phase)",33,,5,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,38,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Read)",20,10,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,38,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Read)",25,8,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,38,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Read)",33,6,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,39,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Read)",20,3,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,39,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Read)",25,2,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,39,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Read)",33,1,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,40,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Write)",20,10,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,40,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Write)",25,8,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,40,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Write)",33,6,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,41,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Write)",20,,20,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,41,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Write)",25,,15,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,41,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Write)",33,,12,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,42,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Write)",20,5,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,42,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Write)",25,4,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,42,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Write)",33,3,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,43,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Write)",20,,8,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,43,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Write)",25,,6,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,43,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Write)",33,,5,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,44,"CLK Rising to Control (Cx, CP) Low-Impedance",20,10,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,44,"CLK Rising to Control (Cx, CP) Low-Impedance",25,8,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,44,"CLK Rising to Control (Cx, CP) Low-Impedance",33,6,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,45,"CLK Rising to Control (Cx, CP) Valid",20,,20,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,45,"CLK Rising to Control (Cx, CP) Valid",25,,15,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,45,"CLK Rising to Control (Cx, CP) Valid",33,,12,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,46,"CLK Rising to Control (Cx, CP) Invalid (Output Hold)",20,5,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,46,"CLK Rising to Control (Cx, CP) Invalid (Output Hold)",25,4,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,46,"CLK Rising to Control (Cx, CP) Invalid (Output Hold)",33,3,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,47,"CLK Rising to Control (Cx, CP) High-Impedance",20,,8,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,47,"CLK Rising to Control (Cx, CP) High-Impedance",25,,6,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,47,"CLK Rising to Control (Cx, CP) High-Impedance",33,,5,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,48,System Status Valid (SSx) to CLK Rising (Input Setup),20,10,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,48,System Status Valid (SSx) to CLK Rising (Input Setup),25,8,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,48,System Status Valid (SSx) to CLK Rising (Input Setup),33,6,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,49,CLK Rising to System Status (SSx) Invalid (Input Hold),20,3,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,49,CLK Rising to System Status (SSx) Invalid (Input Hold),25,2,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,49,CLK Rising to System Status (SSx) Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,66,"CLK Rising to TM1-TM0, TR1-TR0 Valid",20,,20,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,66,"CLK Rising to TM1-TM0, TR1-TR0 Valid",25,,15,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,66,"CLK Rising to TM1-TM0, TR1-TR0 Valid",33,,12,ns,MC88K33EC/D p. 6-7
+8.7,M Bus AC Specifications: M Bus Master,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",20,5,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",25,3,,ns,MC88200 UM §8.7 p. 8-8
+8.7,M Bus AC Specifications: M Bus Master,67,"CLK Falling to TM1-TM0, TR1-TR0 Invalid (Output Hold)",33,3,,ns,MC88K33EC/D p. 6-7
+8.8,M Bus AC Specifications: M Bus Slave,50,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Address Phase)",20,10,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,50,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Address Phase)",25,8,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,50,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Address Phase)",33,6,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,51,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Address Phase)",20,3,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,51,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Address Phase)",25,2,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,51,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Address Phase)",33,1,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,52,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Read from CMMU)",20,10,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,52,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Read from CMMU)",25,8,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,52,"CLK Rising to AD Bus (ADxx, ADPx) Low-Impedance (Data Phase-Read from CMMU)",33,6,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,53,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Read from CMMU)",20,,20,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,53,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Read from CMMU)",25,,15,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,53,"CLK Rising to AD Bus (ADxx, ADPx) Valid (Data Phase-Read from CMMU)",33,,12,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,54,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Read from CMMU)",20,5,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,54,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Read from CMMU)",25,4,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,54,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Output Hold) (Data Phase-Read from CMMU)",33,3,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,55,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Read from CMMU)",20,,8,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,55,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Read from CMMU)",25,,6,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,55,"CLK Rising to AD Bus (ADxx, ADPx) High-Impedance (Data Phase-Read from CMMU)",33,,5,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,56,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Write to CMMU)",20,10,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,56,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Write to CMMU)",25,8,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,56,"AD Bus (ADxx, ADPx) Valid to CLK Rising (Input Setup) (Data Phase-Write to CMMU)",33,6,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,57,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Write to CMMU)",20,3,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,57,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Write to CMMU)",25,2,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,57,"CLK Rising to AD Bus (ADxx, ADPx) Invalid (Input Hold) (Data Phase-Write to CMMU)",33,1,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,58,"Control (Cxx, CPx) Valid to CLK Rising (Input Setup)",20,10,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,58,"Control (Cxx, CPx) Valid to CLK Rising (Input Setup)",25,8,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,58,"Control (Cxx, CPx) Valid to CLK Rising (Input Setup)",33,6,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,59,"CLK Rising to Control (Cxx, CPx) Invalid (Input Hold)",20,3,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,59,"CLK Rising to Control (Cxx, CPx) Invalid (Input Hold)",25,2,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,59,"CLK Rising to Control (Cxx, CPx) Invalid (Input Hold)",33,1,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,61,CLK Rising to Local Status (STx) Valid,20,,20,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,61,CLK Rising to Local Status (STx) Valid,25,,15,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,61,CLK Rising to Local Status (STx) Valid,33,,12,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,62,CLK Rising to Local Status (STx) Invalid (Output Hold),20,5,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,62,CLK Rising to Local Status (STx) Invalid (Output Hold),25,4,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,62,CLK Rising to Local Status (STx) Invalid (Output Hold),33,3,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,64,System Status (SSx) Valid to CLK Rising (Input Setup),20,10,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,64,System Status (SSx) Valid to CLK Rising (Input Setup),25,8,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,64,System Status (SSx) Valid to CLK Rising (Input Setup),33,6,,ns,MC88K33EC/D p. 7
+8.8,M Bus AC Specifications: M Bus Slave,65,CLK Rising to System Status (SSx) Invalid (Input Hold),20,3,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,65,CLK Rising to System Status (SSx) Invalid (Input Hold),25,2,,ns,MC88200 UM §8.8 p. 8-10
+8.8,M Bus AC Specifications: M Bus Slave,65,CLK Rising to System Status (SSx) Invalid (Input Hold),33,1,,ns,MC88K33EC/D p. 7
+8.9,Miscellaneous Signal AC Specifications,68,"RST, PLLEN, Input Transition Time",20,,10,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,68,"RST, PLLEN, Input Transition Time",25,,10,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,68,"RST, PLLEN, Input Transition Time",33,,6,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,69,"RST, PCE, MCE, SRAMMODE Valid to Clock Falling (Input Setup) (see Note 1)",20,10,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,69,"RST, PCE, MCE, SRAMMODE Valid to Clock Falling (Input Setup) (see Note 1)",25,8,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,69,"RST, PCE, MCE, SRAMMODE Valid to Clock Falling (Input Setup) (see Note 1)",33,5,15,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,70,"TR1-TR0, TM0, ST3-ST0 Valid to CLK Falling (Input Setup)",20,10,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,70,"TR1-TR0, TM0, ST3-ST0 Valid to CLK Falling (Input Setup)",25,8,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,70,"TR1-TR0, TM0, ST3-ST0 Valid to CLK Falling (Input Setup)",33,6,,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,71,"CLK Falling to TR1-TR0, TM0, ST3-ST0 (Input Hold) Invalid",20,10,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,71,"CLK Falling to TR1-TR0, TM0, ST3-ST0 (Input Hold) Invalid",25,8,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,71,"CLK Falling to TR1-TR0, TM0, ST3-ST0 (Input Hold) Invalid",33,6,,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,72,"CLK Rising to TR1-TR0, TM0, ST3-ST0 Low Impedance",20,,10,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,72,"CLK Rising to TR1-TR0, TM0, ST3-ST0 Low Impedance",25,,8,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,72,"CLK Rising to TR1-TR0, TM0, ST3-ST0 Low Impedance",33,,6,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,73,TR1-TR0 Valid to CLK Falling (Input Setup-SRAMMODE),20,10,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,73,TR1-TR0 Valid to CLK Falling (Input Setup-SRAMMODE),25,8,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,73,TR1-TR0 Valid to CLK Falling (Input Setup-SRAMMODE),33,6,,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,74,CLK Falling to TR1-TR0 Invalid (Input Hold-SRAMMODE),20,10,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,74,CLK Falling to TR1-TR0 Invalid (Input Hold-SRAMMODE),25,8,,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,74,CLK Falling to TR1-TR0 Invalid (Input Hold-SRAMMODE),33,6,,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,75,CLK Falling to ERR Valid,20,0,10,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,75,CLK Falling to ERR Valid,25,0,8,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,75,CLK Falling to ERR Valid,33,0,6,ns,MC88K33EC/D p. 8
+8.9,Miscellaneous Signal AC Specifications,76,CLK Rising to ERR Negated,20,5,15,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,76,CLK Rising to ERR Negated,25,4,12,ns,MC88200 UM §8.9 p. 8-12
+8.9,Miscellaneous Signal AC Specifications,76,CLK Rising to ERR Negated,33,3,10,ns,MC88K33EC/D p. 8

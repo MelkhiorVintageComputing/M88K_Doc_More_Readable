@@ -1,0 +1,26 @@
+table,function,variant,clock_cycles,notes,source
+6-1 Data Cache Flush Clock Count,Data Cache Invalidation Process,Line,1,,MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Invalidation Process,Page,256,,MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Invalidation Process,Segment,1024,,MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Invalidation Process,All,256,,MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Copyback Process,Line,1+n(SCB),"n = 0,1 (number of entries marked EM)",MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Copyback Process,Page,256+n(SCB),n = 0-256 (number of entries marked EM),MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Copyback Process,Segment,1024+n(SCB),n = 0-1024 (number of entries marked EM),MC88200 UM §6.1 p. 6-1
+6-1 Data Cache Flush Clock Count,Data Cache Copyback Process,All,1024+n(SCB),n = 0-1024 (number of entries marked EM),MC88200 UM §6.1 p. 6-1
+6-2 M Bus Activity Cycle Count,Cache Write Miss,,14+MW+(SCB If Necessary),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Cache Read Miss,,10+MW+(SCB If Necessary),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Table Search,No U/M Update,11+(2*MW),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Table Search,With U/M Update,15+(2*MW),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Table Search,Violation in Segment Walk,7+MW,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Table Search,Violation in Page Walk,11+(2*MW),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Cache Inhibited Read Access,,7+MW,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Cache Inhibited Write Access,,7,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Write Once,,7,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,SCR Write (No Op),,7,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,IRA Write,,7,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe ATC Hit,,PIRA+3,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe ATC Miss,,PIRA+2+Probe Table Search,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe Table Search,No U/M Update,11+(2*MW),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe Table Search,With U/M Update,14+(2*MW),,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe Table Search,Invalid Segment Descriptor,6+MW,,MC88200 UM §6.1 p. 6-2
+6-2 M Bus Activity Cycle Count,Probe Table Search,Invalid Page Descriptor,10+(2*MW),,MC88200 UM §6.1 p. 6-2

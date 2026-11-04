@@ -227,6 +227,13 @@ The MC88110's misplaced bit ruler over the 10-bit-immediate bit-field encodings 
 10-5, `clr`, `ext`, `extu`) is not inherited: the MC88100's Table 3-11 prints it
 correctly.
 
+## Caches and memory management
+
+This comparison covers the instruction sets. On the MC88100, caching and memory
+management are not in the processor at all but in external MC88200 CMMUs, so their
+software differences from the MC88110's on-chip caches and MMUs are covered separately:
+[`../MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/SOFTWARE-VIEW.md`](../MC88200_Cache_Memory_Management_Unit_Users_Manual_2ed_1990_Split/SOFTWARE-VIEW.md).
+
 ## Method and limits
 
 - **What the scripts compare.** The encoding comparison works on the two hand
