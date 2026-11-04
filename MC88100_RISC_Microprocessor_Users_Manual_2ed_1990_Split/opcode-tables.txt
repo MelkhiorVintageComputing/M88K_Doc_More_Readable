@@ -1,0 +1,299 @@
+# Transcription of the MC88100 User's Manual (second edition), Section 3.5
+# "Opcode Summary" (printed pages 3-95 to 3-104, PDF pages 150-159), read off
+# 200 dpi page images, with the scan's text layer as a typing aid only.
+# Checked mechanically by check-opcodes.py (Table 3-14 against 3-8..3-13,
+# every row 32 bits wide, and against the LLVM M88k backend's encodings).
+#
+# Same syntax as ../MC88110UM_88110_Users_Manual_1991_Split/opcode-tables.txt:
+#   table <id> <page> <title>     starts a table
+#   block                         starts a new bit-layout block of the table
+#   <label> : <cells...>          one row, bit 31 first; the label is the
+#                                 mnemonic as printed, with the manual's
+#                                 qualifier in parentheses ("ld (scl)")
+#   legend <name> : <text>        a line of the table's field legend
+#   note <text>                   an observation about the table
+# Cells:
+#   a run of 0/1 digits           fixed bits
+#   NAME:w / NAME                 a named field (D S1 S2 = 5 bits, IMM16 = 16,
+#                                 single letters = 1 bit)
+# and, new for this manual, a mark after a fixed-bit run, which applies to
+# the whole box the run fills:
+#   01*                           "The MC88100 does not decode these bits;
+#                                 however, assemble as shown"
+#   0+                            the dagger: "Causes privilege violation
+#                                 exception if bit is set and instruction is
+#                                 executed in user mode" (lda)
+# Every row must total 32 bits.
+
+table 3-format 3-96 General SFU instruction formats (section 3.5.3)
+block
+SFU instruction : 100 SFUID:3 D S1 SUBOPCODE:9 TD:2 S2
+block
+SFU control register instruction : 100 000 D S1 DIR:2 SFU#:3 SFUCR:6 S2
+note The SFU ID field (bits 28-26) identifies the SFU: 001 the floating-point unit; 000 an SFU control register instruction.
+note The SFU # field (bits 13-11) of a control register instruction: 000 general control registers, 001 floating-point unit control registers.
+note In the MC88100 an instruction that specifies SFU2 through SFU7 causes an SFU precise exception for that SFU; those encodings are reserved for future definition.
+
+table 3-8 3-95 Logical Instructions
+block
+and : 01000 U D S1 IMM16
+mask : 01001 U D S1 IMM16
+xor : 01010 U D S1 IMM16
+or : 01011 U D S1 IMM16
+block
+and : 111101 D S1 01000 C 00000 S2
+xor : 111101 D S1 01010 C 00000 S2
+or : 111101 D S1 01011 C 00000 S2
+legend U : 0 - Apply IMM16 to Bits 15-0 of S1; 1 - Apply IMM16 to Bits 31-16 of S1
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend IMM16 : 16-bit Unsigned Immediate Operand
+legend C : 0 - Second operand not complemented before the operation; 1 - Second operand complemented before the operation
+legend S2 : Source 2 Register
+note The introduction to 3.5 refers to "3.5.7 Instruction Encodings In Numeric Order"; the heading of 3.5.7 says "Encoding".
+
+table 3-9 3-96 Integer Arithmetic Instructions
+block
+addu : 011000 D S1 IMM16
+subu : 011001 D S1 IMM16
+divu : 011010 D S1 IMM16
+mul : 011011 D S1 IMM16
+add : 011100 D S1 IMM16
+sub : 011101 D S1 IMM16
+div : 011110 D S1 IMM16
+cmp : 011111 D S1 IMM16
+block
+addu : 111101 D S1 011000 I O 000 S2
+subu : 111101 D S1 011001 I O 000 S2
+divu : 111101 D S1 011010 00* 000 S2
+mul : 111101 D S1 011011 00* 000 S2
+add : 111101 D S1 011100 I O 000 S2
+sub : 111101 D S1 011101 I O 000 S2
+div : 111101 D S1 011110 00* 000 S2
+cmp : 111101 D S1 011111 00* 000 S2
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend IMM16 : 16-bit Unsigned Immediate Operand
+legend I : 0 - Disable Carry In; 1 - Add Carry to Result
+legend O : 0 - Disable Carry Out; 1 - Generate Carry
+legend S2 : Source 2 Register
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementations.
+note The star of divu, mul, div and cmp is printed after the second digit of a box spanning bits 9-8, where the other rows have the separate I and O bits.
+
+table 3-10 3-97 Floating-Point Instructions
+block
+fmul : 100001 D S1 00000 T1:2 T2:2 TD:2 S2
+flt : 100001 D 00000 00100 00 00 TD:2 S2
+fadd : 100001 D S1 00101 T1:2 T2:2 TD:2 S2
+fsub : 100001 D S1 00110 T1:2 T2:2 TD:2 S2
+fcmp : 100001 D S1 00111 T1:2 T2:2 00 S2
+int : 100001 D 00000 01001 00 T2:2 00 S2
+nint : 100001 D 00000 01010 00 T2:2 00 S2
+trnc : 100001 D 00000 01011 00 T2:2 00 S2
+fdiv : 100001 D S1 01110 T1:2 T2:2 TD:2 S2
+block
+fldcr : 100000 D 00000* 01001 FCRS:6 00000*
+fstcr : 100000 00000* S1 10001 FCRD:6 S2
+fxcr : 100000 D S1 11001 FCRS/D:6 S2
+legend D : Destination Register (r0 allowed for fldcr, fstcr, and fxcr only)
+legend S1 : Source 1 Register
+legend T1 : Source 1 Operand Size
+legend T2 : Source 2 Operand Size
+legend TD : Destination Operand Size; Note: For the T1, T2, and TD Fields: 00 - Single Precision; 01 - Double Precision
+legend S2 : Source 2 Register
+legend FCRS : Floating-Point Control Register Source
+legend FCRD : Floating-Point Control Destination Register
+legend FCRS/D : Floating-Point Control Source/Destination
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation.
+note The legend says r0 is allowed as D "for fldcr, fstcr, and fxcr only", but fstcr has no D field (bits 25-21 are 00000*).
+note fstcr is printed with both an S1 and an S2 field.
+
+table 3-11 3-98 Bit-Field Instructions
+block
+clr : 111100 D S1 100000 W5:5 O5:5
+set : 111100 D S1 100010 W5:5 O5:5
+ext : 111100 D S1 100100 W5:5 O5:5
+extu : 111100 D S1 100110 W5:5 O5:5
+mak : 111100 D S1 101000 W5:5 O5:5
+rot : 111100 D S1 101010 00000* O5:5
+block
+clr : 111101 D S1 100000 00000 S2
+set : 111101 D S1 100010 00000 S2
+ext : 111101 D S1 100100 00000 S2
+extu : 111101 D S1 100110 00000 S2
+mak : 111101 D S1 101000 00000 S2
+rot : 111101 D S1 101010 00000 S2
+block
+ff1 : 111101 D 00000* 111010 00000 S2
+ff0 : 111101 D 00000* 111011 00000 S2
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend W5 : 5-Bit Unsigned Integer Denoting a Bit-Field Width (0 denotes 32 bits)
+legend O5 : 5-Bit Unsigned Integer Denoting a Bit-Field Offset
+legend S2 : Source 2 Register
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation.
+
+table 3-12 3-99 Load/Store/Exchange Instructions
+block
+xmem (imm) : 0000 TY:2 D S1 I16:16
+ld (imm) : 00 P:2 TY:2 D S1 I16:16
+st (imm) : 0010 TY:2 D S1 I16:16
+lda (imm) : 0011 TY:2 D S1 I16:16
+block
+ldcr : 100000 D 00000* 01000 CRS:6 00000*
+stcr : 100000 00000* S1 10000 CRD:6 S2
+xcr : 100000 D S1 11000 CRS/CRD:6 S2
+block
+ld (uns) : 111101 D S1 00 P:2 TY:2 0 U 000 S2
+ld (scl) : 111101 D S1 00 P:2 TY:2 1 U 000 S2
+block
+xmem (uns) : 111101 D S1 0000 TY:2 0 U 000 S2
+xmem (scl) : 111101 D S1 0000 TY:2 1 U 000 S2
+st (uns) : 111101 D S1 0010 TY:2 0 U 000 S2
+st (scl) : 111101 D S1 0010 TY:2 1 U 000 S2
+lda (uns) : 111101 D S1 0011 TY:2 0 0+ 000 S2
+lda (scl) : 111101 D S1 0011 TY:2 1 0+ 000 S2
+legend P : 00 - Load Unsigned (byte and half-word only); 01 - Load Signed
+legend TY : 00 - Double Word; 01 - Word; 10 - Half Word; 00 - Byte
+legend D : Destination Register (Source for Store Operations)
+legend S1 : Source 1 Register
+legend I16 : 16-Bit Immediate Index
+legend U : 0 - Access per User/Supervisor Bit in PSR (normal mode); 1 - Access User Space Regardless of PSR
+legend S2 : Source 2 Register
+legend CRS : Control Register Source
+legend CRD : Control Register Destination
+legend + : Causes privilege violation exception if bit is set and instruction is executed in user mode.
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation.
+note The TY legend gives "00 - Byte" for the fourth code; it can only be 11 (00 is Double Word).
+note The second register-indexed xmem row is labelled "xmen (scl)".
+note P (bits 29-28 of the immediate ld, 13-12 of the register-indexed ld) is a two-bit field whose legend defines only 00 and 01. With P = 00 and TY = 00 or 01 the immediate ld would be the immediate xmem; the legend restricts P = 00 to byte and half-word.
+note The legend defines no CRS/CRD field for xcr, whose box is labelled "CRS/CRD".
+
+table 3-13 3-100 Flow-Control Instructions
+block
+br : 11000 N D26:26
+bsr : 11001 N D26:26
+block
+bb0 : 11010 N B5:5 S1 D16:16
+bb1 : 11011 N B5:5 S1 D16:16
+bcnd : 11101 N M5:5 S1 D16:16
+block
+tb0 : 111100 B5:5 S1 1101000 VEC9:9
+tb1 : 111100 B5:5 S1 1101100 VEC9:9
+tcnd : 111100 M5:5 S1 1110100 VEC9:9
+block
+jmp : 111101 0000000000* 11000 N 00000 S2
+jsr : 111101 0000000000* 11001 N 00000 S2
+block
+rte : 111101 0000000000* 111111 00000 00000
+block
+tbnd : 111110 00000* S1 IMM16
+tbnd : 111101 00000* S1 111110 00000 S2
+legend N : 0 - Next sequential instruction suppressed; 1 - Next sequential instruction executed before branch is taken
+legend B5 : 5-Bit Integer Denoting a Bit Number in the S1 Operand
+legend S1 : Source 1 Register
+legend D16 : 16-Bit Sign-Extended Displacement
+legend M5 : 5-Bit Condition Match Field: Bit 25: reserved, unused by the branch selection logic; Bit 24: maximum negative number [Sign and Zero]; Bit 23: less than zero [Sign and (not Zero)]; Bit 22: equal to zero [(not Sign) and Zero]; Bit 21: greater than zero [(not Sign) and (not Zero)]
+legend D26 : 26-bit Sign-Extended Displacement
+legend S2 : Source 2 Register
+legend VEC9 : Vector number from the start of the page address in the vector base register
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation.
+note The table has no IMM16 entry in its legend although tbnd uses it.
+
+table 3-14 3-101 Instruction Numeric Listing
+block
+xmem (imm) : 0000 TY:2 D S1 IMM16
+ld (imm) : 00 P:2 TY:2 D S1 IMM16
+st (imm) : 0010 TY:2 D S1 IMM16
+lda (imm) : 0011 TY:2 D S1 IMM16
+and : 01000 U D S1 IMM16
+mask : 01001 U D S1 IMM16
+xor : 01010 U D S1 IMM16
+or : 01011 U D S1 IMM16
+addu : 011000 D S1 IMM16
+subu : 011001 D S1 IMM16
+divu : 011010 D S1 IMM16
+mul : 011011 D S1 IMM16
+add : 011100 D S1 IMM16
+sub : 011101 D S1 IMM16
+div : 011110 D S1 IMM16
+cmp : 011111 D S1 IMM16
+block
+ldcr : 100000 D 00000* 01000 CRS:6 00000*
+fldcr : 100000 D 00000* 01001 FCRS:6 00000*
+stcr : 100000 00000* S1 10000 CRD:6 S2
+fstcr : 100000 00000* S1 10001 FCRD:6 S2
+xcr : 100000 D S1 11000 CRS/CRD:6 S2
+fxcr : 100000 D S1 11001 FCRS/D:6 S2
+block
+fmul : 100001 D S1 00000 T1:2 T2:2 TD:2 S2
+flt : 100001 D 00000 00100 00 00 TD:2 S2
+fadd : 100001 D S1 00101 T1:2 T2:2 TD:2 S2
+fsub : 100001 D S1 00110 T1:2 T2:2 TD:2 S2
+fcmp : 100001 D S1 00111 T1:2 T2:2 00 S2
+int : 100001 D 00000 01001 00 T2:2 00 S2
+nint : 100001 D 00000 01010 00 T2:2 00 S2
+trnc : 100001 D 00000 01011 00 T2:2 00 S2
+fdiv : 100001 D S1 01110 T1:2 T2:2 TD:2 S2
+block
+br : 11000 N D26:26
+bsr : 11001 N D26:26
+block
+bb0 : 11010 N B5:5 S1 D16:16
+bb1 : 11011 N B5:5 S1 D16:16
+bcnd : 11101 N M5:5 S1 D16:16
+block
+clr : 111100 D S1 100000 W5:5 O5:5
+set : 111100 D S1 100010 W5:5 O5:5
+ext : 111100 D S1 100100 W5:5 O5:5
+extu : 111100 D S1 100110 W5:5 O5:5
+mak : 111100 D S1 101000 W5:5 O5:5
+rot : 111100 D S1 101010 00000* O5:5
+block
+tb0 : 111100 B5:5 S1 1101000 VEC9:9
+tb1 : 111100 B5:5 S1 1101100 VEC9:9
+tcnd : 111100 M5:5 S1 1110100 VEC9:9
+block
+xmem (uns) : 111101 D S1 0000 TY:2 0 U 000 S2
+xmem (scl) : 111101 D S1 0000 TY:2 1 U 000 S2
+ld (uns) : 111101 D S1 00 P:2 TY:2 0 U 000 S2
+ld (scl) : 111101 D S1 00 P:2 TY:2 1 U 000 S2
+st (uns) : 111101 D S1 0010 TY:2 0 U 000 S2
+st (scl) : 111101 D S1 0010 TY:2 1 U 000 S2
+lda (uns) : 111101 D S1 0011 TY:2 0 0+ 000 S2
+lda (scl) : 111101 D S1 0011 TY:2 1 0+ 000 S2
+block
+and : 111101 D S1 01000 C 00000 S2
+xor : 111101 D S1 01010 C 00000 S2
+or : 111101 D S1 01011 C 00000 S2
+block
+addu : 111101 D S1 011000 I O 000 S2
+subu : 111101 D S1 011001 I O 000 S2
+divu : 111101 D S1 011010 00* 000 S2
+mul : 111101 D S1 011011 00* 000 S2
+add : 111101 D S1 011100 I O 000 S2
+sub : 111101 D S1 011101 I O 000 S2
+div : 111101 D S1 011110 00* 000 S2
+cmp : 111101 D S1 011111 00* 000 S2
+block
+clr : 111101 D S1 100000 00000 S2
+set : 111101 D S1 100010 00000 S2
+ext : 111101 D S1 100100 00000 S2
+extu : 111101 D S1 100110 00000 S2
+mak : 111101 D S1 101000 00000 S2
+rot : 111101 D S1 101010 00000 S2
+block
+jmp : 111101 0000000000* 11000 N 00000 S2
+jsr : 111101 0000000000* 11001 N 00000 S2
+block
+ff1 : 111101 D 00000* 111010 00000 S2
+ff0 : 111101 D 00000* 111011 00000 S2
+tbnd : 111101 00000* S1 111110 00000 S2
+rte : 111101 0000000000* 111111 00000 00000*
+tbnd : 111110 00000* S1 IMM16
+legend * : The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation.
+legend + : Causes privilege violation exception if bit is set and instruction is executed in user mode.
+note Table 3-14 has no field legend of its own beyond the two footnotes; its fields are those of Tables 3-8 to 3-13.
+note The immediate loads and stores are labelled IMM16 here and I16 in Table 3-12.
+note The lda footnote mark is a double dagger here and a single dagger in Table 3-12; both are written "+".
+note rte's bits 4-0 are marked as not decoded (00000*) here but not in Table 3-13.

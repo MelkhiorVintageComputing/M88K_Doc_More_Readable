@@ -1,0 +1,52 @@
+table,field,meaning
+3-8,U,0 - Apply IMM16 to Bits 15-0 of S1; 1 - Apply IMM16 to Bits 31-16 of S1
+3-8,D,Destination Register
+3-8,S1,Source 1 Register
+3-8,IMM16,16-bit Unsigned Immediate Operand
+3-8,C,0 - Second operand not complemented before the operation; 1 - Second operand complemented before the operation
+3-8,S2,Source 2 Register
+3-9,D,Destination Register
+3-9,S1,Source 1 Register
+3-9,IMM16,16-bit Unsigned Immediate Operand
+3-9,I,0 - Disable Carry In; 1 - Add Carry to Result
+3-9,O,0 - Disable Carry Out; 1 - Generate Carry
+3-9,S2,Source 2 Register
+3-9,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementations."
+3-10,D,"Destination Register (r0 allowed for fldcr, fstcr, and fxcr only)"
+3-10,S1,Source 1 Register
+3-10,T1,Source 1 Operand Size
+3-10,T2,Source 2 Operand Size
+3-10,TD,"Destination Operand Size; Note: For the T1, T2, and TD Fields: 00 - Single Precision; 01 - Double Precision"
+3-10,S2,Source 2 Register
+3-10,FCRS,Floating-Point Control Register Source
+3-10,FCRD,Floating-Point Control Destination Register
+3-10,FCRS/D,Floating-Point Control Source/Destination
+3-10,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation."
+3-11,D,Destination Register
+3-11,S1,Source 1 Register
+3-11,W5,5-Bit Unsigned Integer Denoting a Bit-Field Width (0 denotes 32 bits)
+3-11,O5,5-Bit Unsigned Integer Denoting a Bit-Field Offset
+3-11,S2,Source 2 Register
+3-11,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation."
+3-12,P,00 - Load Unsigned (byte and half-word only); 01 - Load Signed
+3-12,TY,00 - Double Word; 01 - Word; 10 - Half Word; 00 - Byte
+3-12,D,Destination Register (Source for Store Operations)
+3-12,S1,Source 1 Register
+3-12,I16,16-Bit Immediate Index
+3-12,U,0 - Access per User/Supervisor Bit in PSR (normal mode); 1 - Access User Space Regardless of PSR
+3-12,S2,Source 2 Register
+3-12,CRS,Control Register Source
+3-12,CRD,Control Register Destination
+3-12,+,Causes privilege violation exception if bit is set and instruction is executed in user mode.
+3-12,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation."
+3-13,N,0 - Next sequential instruction suppressed; 1 - Next sequential instruction executed before branch is taken
+3-13,B5,5-Bit Integer Denoting a Bit Number in the S1 Operand
+3-13,S1,Source 1 Register
+3-13,D16,16-Bit Sign-Extended Displacement
+3-13,M5,"5-Bit Condition Match Field: Bit 25: reserved, unused by the branch selection logic; Bit 24: maximum negative number [Sign and Zero]; Bit 23: less than zero [Sign and (not Zero)]; Bit 22: equal to zero [(not Sign) and Zero]; Bit 21: greater than zero [(not Sign) and (not Zero)]"
+3-13,D26,26-bit Sign-Extended Displacement
+3-13,S2,Source 2 Register
+3-13,VEC9,Vector number from the start of the page address in the vector base register
+3-13,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation."
+3-14,*,"The MC88100 does not decode these bits; however, assemble as shown to guarantee compatibility with future implementation."
+3-14,+,Causes privilege violation exception if bit is set and instruction is executed in user mode.

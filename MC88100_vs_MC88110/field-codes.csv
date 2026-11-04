@@ -1,0 +1,23 @@
+mc88100,mc88110,field,code,mc88100_meaning,mc88110_meaning
+fadd,fadd,TD,10,,Double-Extended-Precision
+fadd,fadd,TD,11,,Unused
+fcmp,fcmp,T2,10,,Double-Extended-Precision
+fcmp,fcmp,T2,11,,Unused
+fdiv,fdiv,TD,10,,Double-Extended-Precision
+fdiv,fdiv,TD,11,,Unused
+flt,flt,TD,10,,Double-Extended-Precision
+flt,flt,TD,11,,Unused
+fmul,fmul,TD,10,,Double-Extended-Precision
+fmul,fmul,TD,11,,Unused
+fsub,fsub,TD,10,,Double-Extended-Precision
+fsub,fsub,TD,11,,Unused
+int,int,T2,10,,Double-Extended-Precision
+int,int,T2,11,,Unused
+lda,lda,TY,11,Byte,Quad Word
+nint,nint,T2,10,,Double-Extended-Precision
+nint,nint,T2,11,,Unused
+or,or,U,0,OR IMM16 to Bits 15–0 of S1,OR IMM16 with Bits 15–0 of S1
+or,or,U,1,OR IMM16 to Bits 31–16 of S1,OR IMM16 with Bits 31–16 of S1
+st,st,U,0,Access per User/Supervisor Bit in PSR (normal mode),Normal Access
+trnc,trnc,T2,10,,Double-Extended-Precision
+trnc,trnc,T2,11,,Unused
