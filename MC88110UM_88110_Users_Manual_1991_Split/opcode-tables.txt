@@ -1,0 +1,353 @@
+# Transcription of the MC88110 User's Manual, Section 10.2 "Opcode Summary"
+# (printed pages 10-93 to 10-104, PDF pages 474-485), read off the page
+# images. The scan has no text layer; OCR cannot read the boxed bit cells
+# reliably, so every cell here was transcribed by eye and is then checked
+# mechanically by check-opcodes.py (Table 10-8 against 10-1..10-7, every row
+# 32 bits wide, and against the LLVM M88k backend's encodings).
+#
+# Syntax
+#   table <id> <page> <title>     starts a table (id 10-1 .. 10-8, or a
+#                                 pseudo-table for the general formats)
+#   block                         starts a new bit-layout block of the table
+#   <mnemonic> : <cells...>       one row; the mnemonic may contain spaces
+#                                 (e.g. "flt (GRF)") and stops at " : "
+#   legend <name> : <text>        a line of the table's field legend
+#   note <text>                   an observation about the table
+#
+# Cells are read MSB (bit 31) to LSB (bit 0):
+#   a run of 0/1 digits           fixed bits, one per digit
+#   NAME:w                        a named field w bits wide (NAME as printed;
+#                                 footnote marks kept: T2*, T2+ for the dagger)
+#   NAME                          shorthand for the usual widths: D S1 S2 = 5,
+#                                 IMM16 SIMM16 = 16, single letters = 1
+# Every row must total 32 bits.
+
+table 10-format 10-95 General SFU instruction formats (section 10.2.3)
+block
+SFU instruction : 100 SFUID:3 D S1 SUBOPCODE:11 S2
+SFU control register instruction : 100 000 D S1 DIR:2 SFU#:3 SFUCR:6 S2
+note The SFU ID field (bits 28-26) identifies the SFU: 001 floating-point unit, 010 graphics unit, 000 SFU control register instructions.
+note The SFU# field (bits 13-11) of a control register instruction: 000 general control registers, 001 floating-point unit control registers.
+
+table 10-1 10-93 Logical Instructions
+block
+and : 01000 U D S1 IMM16
+mask : 01001 U D S1 IMM16
+xor : 01010 U D S1 IMM16
+or : 01011 U D S1 IMM16
+block
+and : 111101 D S1 01000 C 00000 S2
+xor : 111101 D S1 01010 C 00000 S2
+or : 111101 D S1 01011 C 00000 S2
+legend U : 0—Apply IMM16 to Bits 15-0 of S1; 1—Apply IMM16 to Bits 31-16 of S1
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend IMM16 : 16-Bit Unsigned Immediate Operand
+legend C : 0—Second operand not complemented before the operation; 1—Second operand complemented before the operation
+legend S2 : Source 2 Register
+note The introduction to 10.2 refers to "10.2.7 Instruction Encodings in Numeric Order"; that paragraph carries Table 10-8, which the list of tables calls "Instruction Numeric Listing".
+
+table 10-2 10-94 Integer Arithmetic Instructions
+block
+addu : 011000 D S1 IMM16
+subu : 011001 D S1 IMM16
+divu : 011010 D S1 IMM16
+mulu : 011011 D S1 IMM16
+add : 011100 D S1 SIMM16
+sub : 011101 D S1 SIMM16
+divs : 011110 D S1 SIMM16
+cmp : 011111 D S1 SIMM16
+block
+addu : 111101 D S1 011000 I O 000 S2
+subu : 111101 D S1 011001 I O 000 S2
+divu : 111101 D S1 0110100 d 000 S2
+mulu : 111101 D S1 0110110 d 000 S2
+muls : 111101 D S1 01101110 000 S2
+add : 111101 D S1 011100 I O 000 S2
+sub : 111101 D S1 011101 I O 000 S2
+divs : 111101 D S1 01111000 000 S2
+cmp : 111101 D S1 01111100 000 S2
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend IMM16 : 16-Bit Unsigned Immediate Operand
+legend SIMM16 : 16-Bit Signed or Unsigned Operand depending on immediate mode
+legend I : 0—Disable Carry In; 1—Add Carry to Result
+legend O : 0—Disable Carry Out; 1—Generate Carry
+legend S2 : Source 2 Register
+legend d : 0—Single-Word; 1—Double-Word
+
+table 10-3 10-96 Floating-Point Instructions
+block
+fmul : 100001 D S1 R 0000 T1:2 T2:2 TD:2 S2
+fcvt : 100001 D 00000 R 000100 T2:2 TD:2 S2
+flt (GRF) : 100001 D 00000 001000000 TD:2 S2
+flt (XRF) : 100001 D 00000 001000100 TD:2 S2
+fadd : 100001 D S1 R 0101 T1:2 T2:2 TD:2 S2
+fsub : 100001 D S1 R 0110 T1:2 T2:2 TD:2 S2
+fcmp : 100001 D S1 R 0111 T1:2 T2:2 00 S2
+fcmpu : 100001 D S1 R 0111 T1:2 T2:2 01 S2
+mov (GRF) : 100001 D 00000 1100000 T2*:2 00 S2
+mov (XRF) : 100001 D 00000 R 100001 T2+:2 00 S2
+int : 100001 D 00000 R 100100 T2:2 00 S2
+nint : 100001 D 00000 R 101000 T2:2 00 S2
+trnc : 100001 D 00000 R 101100 T2:2 00 S2
+fdiv : 100001 D S1 R 1110 T1:2 T2:2 TD:2 S2
+fsqrt : 100001 D 00000 R 111100 T2:2 TD:2 S2
+block
+fldcr : 100000 D 00000 01001 FCRS:6 00000
+fstcr : 100000 00000 S1 10001 FCRD:6 S2
+fxcr : 100000 D S1 11001 FCRS/D:6 S2
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend S2 : Source 2 Register
+legend CRS,CRD : Source Control Register / Destination Control Register
+legend R : 0—Source operands in GRF, 1—Source operands in XRF
+legend T1 (R=0) : Source 1 size: 00—single, 01—double, 10—unused, 11—unused
+legend T1 (R=1) : Source 1 size: 00—single, 01—double, 10—double-extended, 11—unused
+legend T2 (R=0) : Source 2 size: 00—single, 01—double, 10—unused, 11—unused
+legend T2 (R=1) : Source 2 size: 00—single, 01—double, 10—double-extended, 11—unused
+legend T2* : Source 2 size: 00—single, 01—double, 10—unused, 11—unused
+legend T2+ (R=0) : Source 2 size: 00—single, 01—double, 10—unused, 11—unused
+legend T2+ (R=1) : Source 2 size: 00—unused, 01—unused, 10—double-extended 11—unused
+legend TD (R=0) : Destination size: 00—single, 01—double, 10—unused, 11—unused
+legend TD (R=1) : Destination size: 00—single, 01—double, 10—double-extended, 11—unused
+note The legend defines "CRS,CRD" but the table's fields are labelled FCRS, FCRD and FCRS/D.
+note fstcr is printed with both an S1 field (bits 20-16) and an S2 field (bits 4-0).
+note T2+ stands for the T2 field marked with a dagger in the source.
+
+table 10-4 10-97 Graphics Instructions
+block
+pmul : 100010 D S1 00000 0000 00 S2
+padd : 100010 D S1 00100 0000 T:2 S2
+padds : 100010 D S1 00100 00 S:2 T:2 S2
+psub : 100010 D S1 00110 0000 T:2 S2
+psubs : 100010 D S1 00110 00 S:2 T:2 S2
+pcmp : 100010 D S1 00111 0000 11 S2
+ppack : 100010 D S1 01100 R:4 T:2 S2
+punpk : 100010 D S1 01101 0000 T:2 00000
+prot : 100010 D S1 01110 R:4 00 00000
+prot : 100010 D S1 01111 0000 00 S2*
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend S2 : Source 2 Register
+legend T : 00—4-bit (valid only for punpk); 01—8-bit; 10—16-bit; 11—32-bit
+legend R : 0000—Rotate 64-bit register pair left 0 (or 64) bits; 0001—Rotate left 4 bits; 0010—Rotate left 8 bits; rrrr—Rotate left (rrrr × 4) bits. Note: Only rotations of 8, 16, and 32 are meaningful for ppack and only in limited combinations with T.
+legend S2* : The nibble-wise (4-bit) rotate count is specified in bits <5:2> of rS2. Other bits (<31:6>, <1:0>) are ignored but should be set to zero to assure future compatibility.
+legend S : 00—padd, nonsaturating; 01—unsigned ± unsigned = unsigned saturation; 10—unsigned ± signed = unsigned saturation; 11—signed ± signed = signed saturation
+note The R legend prints the multiplication in "rrrr × 4" as "¥", a Symbol-font glyph substitution.
+note The S legend's 00 entry reads "padd, nonsaturating" in a field that only padds and psubs carry.
+
+table 10-5 10-98 Bit-Field Instructions
+block
+clr : 111100 D S1 100000 W5:5 O5:5
+set : 111100 D S1 100010 W5:5 O5:5
+ext : 111100 D S1 100100 W5:5 O5:5
+extu : 111100 D S1 100110 W5:5 O5:5
+mak : 111100 D S1 101000 W5:5 O5:5
+rot : 111100 D S1 101010 00000 O5:5
+block
+clr : 111101 D S1 10000000000 S2
+set : 111101 D S1 10001000000 S2
+ext : 111101 D S1 10010000000 S2
+extu : 111101 D S1 10011000000 S2
+mak : 111101 D S1 10100000000 S2
+rot : 111101 D S1 10101000000 S2
+block
+ff1 : 111101 D 00000 11101000000 S2
+ff0 : 111101 D 00000 11101100000 S2
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend W5 : 5-bit unsigned integer denoting a bit-field width (0 denotes 32 bits)
+legend O5 : 5-bit unsigned integer denoting a bit-field offset
+legend S2 : Source 2 Register
+note In the first block the bit-number ruler reads 15, 11, 10, 5 although the cells hold six fixed bits (15-10) followed by the five-bit W5 field (9-5).
+
+table 10-6 10-99 Load/Store/Exchange Instructions
+block
+ld.d (XRF) : 000000 D S1 SI16:16
+ld (XRF) : 000001 D S1 SI16:16
+ld.u (GRF) : 00001 B D S1 SI16:16
+ld (GRF) : 0001 TY:2 D S1 SI16:16
+st (GRF) : 0010 TY:2 D S1 SI16:16
+st.d (XRF) : 001100 D S1 SI16:16
+st (XRF) : 001101 D S1 SI16:16
+st.x (XRF) : 001110 D S1 SI16:16
+ld.x (XRF) : 001111 D S1 SI16:16
+block
+ldcr : 100000 D 00000 01000 CRS:6 00000
+stcr : 100000 00000 S1 10000 CRD:6 S2
+xcr : 100000 D S1 11000 CRS/D:6 S2
+block
+xmem : 111101 D S1 00000 W S U 000 S2
+ld.u : 111101 D S1 00001 B S U 000 S2
+ld : 11110 R D S1 0001 TY:2 S U 000 S2
+st : 11110 R D S1 0010 TY:2 S U T 00 S2
+lda[] : 111101 D S1 0011 TY:2 10000 S2
+legend TY : 00—Double-Word; 01—Single-Word; 10—Half-Word; 11—Byte
+legend D : Destination Register
+legend S1 : Source 1 Register
+legend SI16 : 16-Bit Signed Immediate Index
+legend S2 : Source 2 Register
+legend .u : Unsigned
+legend .s : Single-Word
+legend .d : Double-Word
+legend .x : Quad-Word
+legend (XRF) : Destination in extended register file
+legend (GRF) : Destination in general register file
+legend W : 0—Byte, 1—Word
+legend S : 0—Unscaled, 1—Scaled
+legend B : 0—Half-Word, 1—Byte
+legend U : 0—Lower, 1—Upper
+legend T : 0—Normal Store, 1—Store-Through Access
+note The R bit (bit 26) of the register-indexed ld and st is not defined in this table's legend; by analogy with the immediate forms it selects the general (0) or extended (1) register file.
+note The legend defines CRS/CRD only implicitly: Table 10-3's legend has "CRS,CRD", this one has none.
+note The legend defines ".s" (Single-Word) although no mnemonic in the table carries it.
+
+table 10-7 10-100 Flow Control Instructions
+block
+br : 11000 N D26:26
+bsr : 11001 N D26:26
+block
+bb0 : 11010 N B5:5 S1 D16:16
+bb1 : 11011 N B5:5 S1 D16:16
+bcnd : 11101 N M5:5 S1 D16:16
+block
+tb0 : 111100 B5:5 S1 1101000 VEC9:9
+tb1 : 111100 B5:5 S1 1101100 VEC9:9
+tcnd : 111100 M5:5 S1 1110100 VEC9:9
+block
+jmp : 111101 0000000000 11000 N 00000 S2
+jsr : 111101 0000000000 11001 N 00000 S2
+block
+rte : 111101 0000000000 11111100000 00000
+illop : 111101 0000000000 11111100000 000 IL:2
+block
+tbnd : 111110 00000 S1 IMM16
+tbnd : 111101 00000 S1 11111000000 S2
+legend N : 1—Execute Next Instr. Unconditionally
+legend D26 : 26-Bit Sign Extended Displacement
+legend D16 : 16-Bit Sign Extended Displacement
+legend B5 : Bit Number
+legend M5 : Condition Match Field
+legend VEC9 : Vector Number
+legend S1 : Source 1 Register
+legend IMM16 : 16-Bit Unsigned Immediate Operand
+legend S2 : Source 2 Register
+legend IL : 01—Illegal Opcode 1; 10—Illegal Opcode 2; 11—Illegal Opcode 3
+note The mnemonic bb0 is printed "bbo" in this table (tb0 beside it is printed with a zero).
+note The N legend gives only the meaning of 1; 0 (the delayed-branch slot is not executed unconditionally) is implied.
+note illop with IL = 00 would be bit-for-bit the encoding of rte, which is why IL = 00 is not an illop.
+
+table 10-8 10-101 Instruction Numeric Listing
+block
+ld.d (XRF) : 000000 D S1 SI16:16
+ld (XRF) : 000001 D S1 SI16:16
+ld.u (GRF) : 00001 B D S1 SI16:16
+ld (GRF) : 0001 TY:2 D S1 SI16:16
+st (GRF) : 0010 TY:2 D S1 SI16:16
+st.d (XRF) : 001100 D S1 SI16:16
+st (XRF) : 001101 D S1 SI16:16
+st.x (XRF) : 001110 D S1 SI16:16
+ld.x (XRF) : 001111 D S1 SI16:16
+and : 01000 U D S1 IMM16
+mask : 01001 U D S1 IMM16
+xor : 01010 U D S1 IMM16
+or : 01011 U D S1 IMM16
+addu : 011000 D S1 IMM16
+subu : 011001 D S1 IMM16
+divu : 011010 D S1 IMM16
+mulu : 011011 D S1 IMM16
+add : 011100 D S1 SIMM16
+sub : 011101 D S1 SIMM16
+divs : 011110 D S1 SIMM16
+cmp : 011111 D S1 SIMM16
+block
+ldcr : 100000 D 00000 01000 CRS:6 00000
+stcr : 100000 00000 S1 10000 CRD:6 S2
+xcr : 100000 D S1 11000 CRS/D:6 S2
+fldcr : 100000 D 00000 01001 FCRS:6 00000
+fstcr : 100000 00000 S1 10001 FCRD:6 S2
+fxcr : 100000 D S1 11001 FCRS/D:6 S2
+block
+fmul : 100001 D S1 R 0000 T1:2 T2:2 TD:2 S2
+fcvt : 100001 D 00000 R 000100 T2:2 TD:2 S2
+flt (GRF) : 100001 D 00000 001000000 TD:2 S2
+flt (XRF) : 100001 D 00000 001000100 TD:2 S2
+fadd : 100001 D S1 R 0101 T1:2 T2:2 TD:2 S2
+fsub : 100001 D S1 R 0110 T1:2 T2:2 TD:2 S2
+fcmp : 100001 D S1 R 0111 T1:2 T2:2 00 S2
+fcmpu : 100001 D S1 R 0111 T1:2 T2:2 01 S2
+mov (GRF) : 100001 D 00000 1100000 T2*:2 00 S2
+mov (XRF) : 100001 D 00000 R 100001 T2+:2 00 S2
+int : 100001 D 00000 R 100100 T2:2 00 S2
+nint : 100001 D 00000 R 101000 T2:2 00 S2
+trnc : 100001 D 00000 R 101100 T2:2 00 S2
+fdiv : 100001 D S1 R 1110 T1:2 T2:2 TD:2 S2
+fsqrt : 100001 D 00000 R 111100 T2:2 TD:2 S2
+block
+pmul : 100010 D S1 00000 0000 00 S2
+padd : 100010 D S1 00100 0000 T:2 S2
+padds : 100010 D S1 00100 00 S:2 T:2 S2
+psub : 100010 D S1 00110 0000 T:2 S2
+psubs : 100010 D S1 00110 00 S:2 T:2 S2
+pcmp : 100010 D S1 00111 0000 11 S2
+ppack : 100010 D S1 01100 R:4 T:2 S2
+punpk : 100010 D S1 01101 0000 T:2 00000
+prot : 100010 D S1 01110 R:4 00 00000
+prot : 100010 D S1 01111 0000 00 S2*
+block
+br : 11000 N D26:26
+bsr : 11001 N D26:26
+block
+bb0 : 11010 N B5:5 S1 D16:16
+bb1 : 11011 N B5:5 S1 D16:16
+bcnd : 11101 N M5:5 S1 D16:16
+block
+clr : 111100 D S1 100000 W5:5 O5:5
+set : 111100 D S1 100010 W5:5 O5:5
+ext : 111100 D S1 100100 W5:5 O5:5
+extu : 111100 D S1 100110 W5:5 O5:5
+mak : 111100 D S1 101000 W5:5 O5:5
+rot : 111100 D S1 101010 00000 O5:5
+block
+tb0 : 111100 B5:5 S1 1101000 VEC9:9
+tb1 : 111100 B5:5 S1 1101100 VEC9:9
+tcnd : 111100 M5:5 S1 1110100 VEC9:9
+block
+xmem : 111101 D S1 00000 W S U 000 S2
+ld.u : 111101 D S1 00001 B S U 000 S2
+ld : 11110 R D S1 0001 TY:2 S U 000 S2
+st : 11110 R D S1 0010 TY:2 S U T 00 S2
+lda[] : 111101 D S1 0011 TY:2 10000 S2
+block
+and : 111101 D S1 01000 C 00000 S2
+xor : 111101 D S1 01010 C 00000 S2
+or : 111101 D S1 01011 C 00000 S2
+block
+addu : 111101 D S1 011000 I O 000 S2
+subu : 111101 D S1 011001 I O 000 S2
+divu : 111101 D S1 0110100 d 000 S2
+mulu : 111101 D S1 0110110 d 000 S2
+muls : 111101 D S1 01101110 000 S2
+add : 111101 D S1 011100 I O 000 S2
+sub : 111101 D S1 011101 I O 000 S2
+divs : 111101 D S1 01111000 000 S2
+cmp : 111101 D S1 01111100 000 S2
+block
+clr : 111101 D S1 10000000000 S2
+set : 111101 D S1 10001000000 S2
+ext : 111101 D S1 10010000000 S2
+extu : 111101 D S1 10011000000 S2
+mak : 111101 D S1 10100000000 S2
+rot : 111101 D S1 10101000000 S2
+block
+jmp : 111101 0000000000 11000 N 00000 S2
+jsr : 111101 0000000000 11001 N 00000 S2
+block
+ff1 : 111101 D 00000 11101000000 S2
+ff0 : 111101 D 00000 11101100000 S2
+tbnd : 111101 00000 S1 11111000000 S2
+rte : 111101 0000000000 11111100000 00000
+illop : 111101 0000000000 11111100000 000 IL:2
+tbnd : 111110 00000 S1 IMM16
+note Table 10-8 has no legend of its own; its fields are those of Tables 10-1 to 10-7.

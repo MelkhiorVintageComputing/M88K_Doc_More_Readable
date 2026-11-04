@@ -1,0 +1,67 @@
+table,field,meaning
+10-1,U,0—Apply IMM16 to Bits 15-0 of S1; 1—Apply IMM16 to Bits 31-16 of S1
+10-1,D,Destination Register
+10-1,S1,Source 1 Register
+10-1,IMM16,16-Bit Unsigned Immediate Operand
+10-1,C,0—Second operand not complemented before the operation; 1—Second operand complemented before the operation
+10-1,S2,Source 2 Register
+10-2,D,Destination Register
+10-2,S1,Source 1 Register
+10-2,IMM16,16-Bit Unsigned Immediate Operand
+10-2,SIMM16,16-Bit Signed or Unsigned Operand depending on immediate mode
+10-2,I,0—Disable Carry In; 1—Add Carry to Result
+10-2,O,0—Disable Carry Out; 1—Generate Carry
+10-2,S2,Source 2 Register
+10-2,d,0—Single-Word; 1—Double-Word
+10-3,D,Destination Register
+10-3,S1,Source 1 Register
+10-3,S2,Source 2 Register
+10-3,"CRS,CRD",Source Control Register / Destination Control Register
+10-3,R,"0—Source operands in GRF, 1—Source operands in XRF"
+10-3,T1 (R=0),"Source 1 size: 00—single, 01—double, 10—unused, 11—unused"
+10-3,T1 (R=1),"Source 1 size: 00—single, 01—double, 10—double-extended, 11—unused"
+10-3,T2 (R=0),"Source 2 size: 00—single, 01—double, 10—unused, 11—unused"
+10-3,T2 (R=1),"Source 2 size: 00—single, 01—double, 10—double-extended, 11—unused"
+10-3,T2*,"Source 2 size: 00—single, 01—double, 10—unused, 11—unused"
+10-3,T2+ (R=0),"Source 2 size: 00—single, 01—double, 10—unused, 11—unused"
+10-3,T2+ (R=1),"Source 2 size: 00—unused, 01—unused, 10—double-extended 11—unused"
+10-3,TD (R=0),"Destination size: 00—single, 01—double, 10—unused, 11—unused"
+10-3,TD (R=1),"Destination size: 00—single, 01—double, 10—double-extended, 11—unused"
+10-4,D,Destination Register
+10-4,S1,Source 1 Register
+10-4,S2,Source 2 Register
+10-4,T,00—4-bit (valid only for punpk); 01—8-bit; 10—16-bit; 11—32-bit
+10-4,R,"0000—Rotate 64-bit register pair left 0 (or 64) bits; 0001—Rotate left 4 bits; 0010—Rotate left 8 bits; rrrr—Rotate left (rrrr × 4) bits. Note: Only rotations of 8, 16, and 32 are meaningful for ppack and only in limited combinations with T."
+10-4,S2*,"The nibble-wise (4-bit) rotate count is specified in bits <5:2> of rS2. Other bits (<31:6>, <1:0>) are ignored but should be set to zero to assure future compatibility."
+10-4,S,"00—padd, nonsaturating; 01—unsigned ± unsigned = unsigned saturation; 10—unsigned ± signed = unsigned saturation; 11—signed ± signed = signed saturation"
+10-5,D,Destination Register
+10-5,S1,Source 1 Register
+10-5,W5,5-bit unsigned integer denoting a bit-field width (0 denotes 32 bits)
+10-5,O5,5-bit unsigned integer denoting a bit-field offset
+10-5,S2,Source 2 Register
+10-6,TY,00—Double-Word; 01—Single-Word; 10—Half-Word; 11—Byte
+10-6,D,Destination Register
+10-6,S1,Source 1 Register
+10-6,SI16,16-Bit Signed Immediate Index
+10-6,S2,Source 2 Register
+10-6,.u,Unsigned
+10-6,.s,Single-Word
+10-6,.d,Double-Word
+10-6,.x,Quad-Word
+10-6,(XRF),Destination in extended register file
+10-6,(GRF),Destination in general register file
+10-6,W,"0—Byte, 1—Word"
+10-6,S,"0—Unscaled, 1—Scaled"
+10-6,B,"0—Half-Word, 1—Byte"
+10-6,U,"0—Lower, 1—Upper"
+10-6,T,"0—Normal Store, 1—Store-Through Access"
+10-7,N,1—Execute Next Instr. Unconditionally
+10-7,D26,26-Bit Sign Extended Displacement
+10-7,D16,16-Bit Sign Extended Displacement
+10-7,B5,Bit Number
+10-7,M5,Condition Match Field
+10-7,VEC9,Vector Number
+10-7,S1,Source 1 Register
+10-7,IMM16,16-Bit Unsigned Immediate Operand
+10-7,S2,Source 2 Register
+10-7,IL,01—Illegal Opcode 1; 10—Illegal Opcode 2; 11—Illegal Opcode 3

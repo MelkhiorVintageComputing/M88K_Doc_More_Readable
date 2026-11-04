@@ -1,0 +1,473 @@
+# llvm-m88k 736e78ed53b1f57eb1b5d125119cb9ea3ac9978d, extracted by extract-llvm-encodings.py
+record,asm,mnemonic,predicates,pattern,mask,match
+LDxid,"ld.d $rd, $rs1, $si16",ld.d,MC88110,000000..........................,0xFC000000,0x00000000
+XMEMbi,"xmem.bu $rd, $rs1, $imm16",xmem.bu,NotMC88110,000000..........................,0xFC000000,0x00000000
+LDxi,"ld $rd, $rs1, $si16",ld,MC88110,000001..........................,0xFC000000,0x04000000
+XMEMwi,"xmem $rd, $rs1, $imm16",xmem,NotMC88110,000001..........................,0xFC000000,0x04000000
+LDurih,"ld.hu $rd, $rs1, $si16",ld.hu,,000010..........................,0xFC000000,0x08000000
+LDurib,"ld.bu $rd, $rs1, $si16",ld.bu,,000011..........................,0xFC000000,0x0C000000
+LDrid,"ld.d $rd, $rs1, $si16",ld.d,,000100..........................,0xFC000000,0x10000000
+LDriw,"ld $rd, $rs1, $si16",ld,,000101..........................,0xFC000000,0x14000000
+LDrih,"ld.h $rd, $rs1, $si16",ld.h,,000110..........................,0xFC000000,0x18000000
+LDrib,"ld.b $rd, $rs1, $si16",ld.b,,000111..........................,0xFC000000,0x1C000000
+STrid,"st.d $rd, $rs1, $si16",st.d,,001000..........................,0xFC000000,0x20000000
+STriw,"st $rd, $rs1, $si16",st,,001001..........................,0xFC000000,0x24000000
+STrih,"st.h $rd, $rs1, $si16",st.h,,001010..........................,0xFC000000,0x28000000
+STrib,"st.b $rd, $rs1, $si16",st.b,,001011..........................,0xFC000000,0x2C000000
+LDArid,"lda.d $rd, $rs1, $si16",lda.d,NotMC88110,001100..........................,0xFC000000,0x30000000
+STxid,"st.d $rd, $rs1, $si16",st.d,MC88110,001100..........................,0xFC000000,0x30000000
+LDAriw,"lda $rd, $rs1, $si16",lda,NotMC88110,001101..........................,0xFC000000,0x34000000
+STxis,"st $rd, $rs1, $si16",st,MC88110,001101..........................,0xFC000000,0x34000000
+LDArih,"lda.h $rd, $rs1, $si16",lda.h,NotMC88110,001110..........................,0xFC000000,0x38000000
+STxix,"st.x $rd, $rs1, $si16",st.x,MC88110,001110..........................,0xFC000000,0x38000000
+LDArib,"lda.b $rd, $rs1, $si16",lda.b,NotMC88110,001111..........................,0xFC000000,0x3C000000
+LDxix,"ld.x $rd, $rs1, $si16",ld.x,MC88110,001111..........................,0xFC000000,0x3C000000
+ANDri,"and $rd, $rs1, $imm16",and,,010000..........................,0xFC000000,0x40000000
+ANDriu,"and.u $rd, $rs1, $imm16",and.u,,010001..........................,0xFC000000,0x44000000
+MASKri,"mask $rd, $rs1, $imm16",mask,,010010..........................,0xFC000000,0x48000000
+MASKriu,"mask.u $rd, $rs1, $imm16",mask.u,,010011..........................,0xFC000000,0x4C000000
+XORri,"xor $rd, $rs1, $imm16",xor,,010100..........................,0xFC000000,0x50000000
+XORriu,"xor.u $rd, $rs1, $imm16",xor.u,,010101..........................,0xFC000000,0x54000000
+ORri,"or $rd, $rs1, $imm16",or,,010110..........................,0xFC000000,0x58000000
+ORriu,"or.u $rd, $rs1, $imm16",or.u,,010111..........................,0xFC000000,0x5C000000
+ADDUri,"addu $rd, $rs1, $imm16",addu,,011000..........................,0xFC000000,0x60000000
+SUBUri,"subu $rd, $rs1, $imm16",subu,,011001..........................,0xFC000000,0x64000000
+DIVUri,"divu $rd, $rs1, $imm16",divu,,011010..........................,0xFC000000,0x68000000
+MULUri,"mulu $rd, $rs1, $imm16",mulu,MC88110,011011..........................,0xFC000000,0x6C000000
+MULri,"mul $rd, $rs1, $imm16",mul,NotMC88110,011011..........................,0xFC000000,0x6C000000
+ADDri,"add $rd, $rs1, $imm16",add,,011100..........................,0xFC000000,0x70000000
+SUBri,"sub $rd, $rs1, $imm16",sub,,011101..........................,0xFC000000,0x74000000
+DIVSri,"divs $rd, $rs1, $imm16",divs,MC88110,011110..........................,0xFC000000,0x78000000
+DIVri,"div $rd, $rs1, $imm16",div,NotMC88110,011110..........................,0xFC000000,0x78000000
+CMPri,"cmp $rd, $rs1, $imm16",cmp,,011111..........................,0xFC000000,0x7C000000
+LDCR,"ldcr $rd, $cr",ldcr,,100000.....0000001000......00000,0xFC1FF81F,0x80004000
+FLDCR,"fldcr $rd, $cr",fldcr,,100000.....0000001001......00000,0xFC1FF81F,0x80004800
+STCR,"stcr $rs1, $cr",stcr,,10000000000.....10000...........,0xFFE0F800,0x80008000
+FSTCR,"fstcr $rs1, $cr",fstcr,,10000000000.....10001...........,0xFFE0F800,0x80008800
+XCR,"xcr $rd, $rs1, $cr",xcr,,100000..........11000...........,0xFC00F800,0x8000C000
+FXCR,"fxcr $rd, $rs1, $cr",fxcr,,100000..........11001...........,0xFC00F800,0x8000C800
+FMULgsss,"fmul.sss $rd, $rs1, $rs2",fmul.sss,,100001..........00000000000.....,0xFC00FFE0,0x84000000
+FMULgdss,"fmul.dss $rd, $rs1, $rs2",fmul.dss,,100001..........00000000001.....,0xFC00FFE0,0x84000020
+FMULgssd,"fmul.ssd $rd, $rs1, $rs2",fmul.ssd,,100001..........00000000100.....,0xFC00FFE0,0x84000080
+FMULgdsd,"fmul.dsd $rd, $rs1, $rs2",fmul.dsd,,100001..........00000000101.....,0xFC00FFE0,0x840000A0
+FMULgsds,"fmul.sds $rd, $rs1, $rs2",fmul.sds,,100001..........00000010000.....,0xFC00FFE0,0x84000200
+FMULgdds,"fmul.dds $rd, $rs1, $rs2",fmul.dds,,100001..........00000010001.....,0xFC00FFE0,0x84000220
+FMULgsdd,"fmul.sdd $rd, $rs1, $rs2",fmul.sdd,,100001..........00000010100.....,0xFC00FFE0,0x84000280
+FMULgddd,"fmul.ddd $rd, $rs1, $rs2",fmul.ddd,,100001..........00000010101.....,0xFC00FFE0,0x840002A0
+FCVTgds,"fcvt.ds $rd, $rs2",fcvt.ds,MC88110,100001.....0000000001000001.....,0xFC1FFFE0,0x84000820
+FCVTgsd,"fcvt.sd $rd, $rs2",fcvt.sd,MC88110,100001.....0000000001000100.....,0xFC1FFFE0,0x84000880
+FLTgss,"flt.ss $rd, $rs2",flt.ss,,100001.....0000000100000000.....,0xFC1FFFE0,0x84002000
+FLTgds,"flt.ds $rd, $rs2",flt.ds,,100001.....0000000100000001.....,0xFC1FFFE0,0x84002020
+FLTxss,"flt.ss $rd, $rs2",flt.ss,MC88110,100001.....0000000100010000.....,0xFC1FFFE0,0x84002200
+FLTxds,"flt.ds $rd, $rs2",flt.ds,MC88110,100001.....0000000100010001.....,0xFC1FFFE0,0x84002220
+FLTxxs,"flt.xs $rd, $rs2",flt.xs,MC88110,100001.....0000000100010010.....,0xFC1FFFE0,0x84002240
+FADDgsss,"fadd.sss $rd, $rs1, $rs2",fadd.sss,,100001..........00101000000.....,0xFC00FFE0,0x84002800
+FADDgdss,"fadd.dss $rd, $rs1, $rs2",fadd.dss,,100001..........00101000001.....,0xFC00FFE0,0x84002820
+FADDgssd,"fadd.ssd $rd, $rs1, $rs2",fadd.ssd,,100001..........00101000100.....,0xFC00FFE0,0x84002880
+FADDgdsd,"fadd.dsd $rd, $rs1, $rs2",fadd.dsd,,100001..........00101000101.....,0xFC00FFE0,0x840028A0
+FADDgsds,"fadd.sds $rd, $rs1, $rs2",fadd.sds,,100001..........00101010000.....,0xFC00FFE0,0x84002A00
+FADDgdds,"fadd.dds $rd, $rs1, $rs2",fadd.dds,,100001..........00101010001.....,0xFC00FFE0,0x84002A20
+FADDgsdd,"fadd.sdd $rd, $rs1, $rs2",fadd.sdd,,100001..........00101010100.....,0xFC00FFE0,0x84002A80
+FADDgddd,"fadd.ddd $rd, $rs1, $rs2",fadd.ddd,,100001..........00101010101.....,0xFC00FFE0,0x84002AA0
+FSUBgsss,"fsub.sss $rd, $rs1, $rs2",fsub.sss,,100001..........00110000000.....,0xFC00FFE0,0x84003000
+FSUBgdss,"fsub.dss $rd, $rs1, $rs2",fsub.dss,,100001..........00110000001.....,0xFC00FFE0,0x84003020
+FSUBgssd,"fsub.ssd $rd, $rs1, $rs2",fsub.ssd,,100001..........00110000100.....,0xFC00FFE0,0x84003080
+FSUBgdsd,"fsub.dsd $rd, $rs1, $rs2",fsub.dsd,,100001..........00110000101.....,0xFC00FFE0,0x840030A0
+FSUBgsds,"fsub.sds $rd, $rs1, $rs2",fsub.sds,,100001..........00110010000.....,0xFC00FFE0,0x84003200
+FSUBgdds,"fsub.dds $rd, $rs1, $rs2",fsub.dds,,100001..........00110010001.....,0xFC00FFE0,0x84003220
+FSUBgsdd,"fsub.sdd $rd, $rs1, $rs2",fsub.sdd,,100001..........00110010100.....,0xFC00FFE0,0x84003280
+FSUBgddd,"fsub.ddd $rd, $rs1, $rs2",fsub.ddd,,100001..........00110010101.....,0xFC00FFE0,0x840032A0
+FCMPgsss,"fcmp.sss $rd, $rs1, $rs2",fcmp.sss,,100001..........00111000000.....,0xFC00FFE0,0x84003800
+FCMPUgsss,"fcmpu.sss $rd, $rs1, $rs2",fcmpu.sss,MC88110,100001..........00111000001.....,0xFC00FFE0,0x84003820
+FCMPgssd,"fcmp.ssd $rd, $rs1, $rs2",fcmp.ssd,,100001..........00111000100.....,0xFC00FFE0,0x84003880
+FCMPUgssd,"fcmpu.ssd $rd, $rs1, $rs2",fcmpu.ssd,MC88110,100001..........00111000101.....,0xFC00FFE0,0x840038A0
+FCMPgsds,"fcmp.sds $rd, $rs1, $rs2",fcmp.sds,,100001..........00111010000.....,0xFC00FFE0,0x84003A00
+FCMPUgsds,"fcmpu.sds $rd, $rs1, $rs2",fcmpu.sds,MC88110,100001..........00111010001.....,0xFC00FFE0,0x84003A20
+FCMPgsdd,"fcmp.sdd $rd, $rs1, $rs2",fcmp.sdd,,100001..........00111010100.....,0xFC00FFE0,0x84003A80
+FCMPUgsdd,"fcmpu.sdd $rd, $rs1, $rs2",fcmpu.sdd,MC88110,100001..........00111010101.....,0xFC00FFE0,0x84003AA0
+MOVxrs,"mov.s $rd, $rs2",mov.s,MC88110,100001.....0000001000010000.....,0xFC1FFFE0,0x84004200
+MOVxrd,"mov.d $rd, $rs2",mov.d,MC88110,100001.....0000001000010100.....,0xFC1FFFE0,0x84004280
+INTgss,"int.ss $rd, $rs2",int.ss,,100001.....0000001001000000.....,0xFC1FFFE0,0x84004800
+INTgsd,"int.sd $rd, $rs2",int.sd,,100001.....0000001001000100.....,0xFC1FFFE0,0x84004880
+NINTgss,"nint.ss $rd, $rs2",nint.ss,,100001.....0000001010000000.....,0xFC1FFFE0,0x84005000
+NINTgsd,"nint.sd $rd, $rs2",nint.sd,,100001.....0000001010000100.....,0xFC1FFFE0,0x84005080
+TRNCgss,"trnc.ss $rd, $rs2",trnc.ss,,100001.....0000001011000000.....,0xFC1FFFE0,0x84005800
+TRNCgsd,"trnc.sd $rd, $rs2",trnc.sd,,100001.....0000001011000100.....,0xFC1FFFE0,0x84005880
+FDIVgsss,"fdiv.sss $rd, $rs1, $rs2",fdiv.sss,,100001..........01110000000.....,0xFC00FFE0,0x84007000
+FDIVgdss,"fdiv.dss $rd, $rs1, $rs2",fdiv.dss,,100001..........01110000001.....,0xFC00FFE0,0x84007020
+FDIVgssd,"fdiv.ssd $rd, $rs1, $rs2",fdiv.ssd,,100001..........01110000100.....,0xFC00FFE0,0x84007080
+FDIVgdsd,"fdiv.dsd $rd, $rs1, $rs2",fdiv.dsd,,100001..........01110000101.....,0xFC00FFE0,0x840070A0
+FDIVgsds,"fdiv.sds $rd, $rs1, $rs2",fdiv.sds,,100001..........01110010000.....,0xFC00FFE0,0x84007200
+FDIVgdds,"fdiv.dds $rd, $rs1, $rs2",fdiv.dds,,100001..........01110010001.....,0xFC00FFE0,0x84007220
+FDIVgsdd,"fdiv.sdd $rd, $rs1, $rs2",fdiv.sdd,,100001..........01110010100.....,0xFC00FFE0,0x84007280
+FDIVgddd,"fdiv.ddd $rd, $rs1, $rs2",fdiv.ddd,,100001..........01110010101.....,0xFC00FFE0,0x840072A0
+FSQRTgss,"fsqrt.ss $rd, $rs2",fsqrt.ss,MC88110,100001.....0000001111000000.....,0xFC1FFFE0,0x84007800
+FSQRTgds,"fsqrt.ds $rd, $rs2",fsqrt.ds,MC88110,100001.....0000001111000001.....,0xFC1FFFE0,0x84007820
+FSQRTgsd,"fsqrt.sd $rd, $rs2",fsqrt.sd,MC88110,100001.....0000001111000100.....,0xFC1FFFE0,0x84007880
+FSQRTgdd,"fsqrt.dd $rd, $rs2",fsqrt.dd,MC88110,100001.....0000001111000101.....,0xFC1FFFE0,0x840078A0
+FMULxsss,"fmul.sss $rd, $rs1, $rs2",fmul.sss,,100001..........10000000000.....,0xFC00FFE0,0x84008000
+FMULxdss,"fmul.dss $rd, $rs1, $rs2",fmul.dss,,100001..........10000000001.....,0xFC00FFE0,0x84008020
+FMULxxss,"fmul.xss $rd, $rs1, $rs2",fmul.xss,,100001..........10000000010.....,0xFC00FFE0,0x84008040
+FMULxssd,"fmul.ssd $rd, $rs1, $rs2",fmul.ssd,,100001..........10000000100.....,0xFC00FFE0,0x84008080
+FMULxdsd,"fmul.dsd $rd, $rs1, $rs2",fmul.dsd,,100001..........10000000101.....,0xFC00FFE0,0x840080A0
+FMULxxsd,"fmul.xsd $rd, $rs1, $rs2",fmul.xsd,,100001..........10000000110.....,0xFC00FFE0,0x840080C0
+FMULxssx,"fmul.ssx $rd, $rs1, $rs2",fmul.ssx,,100001..........10000001000.....,0xFC00FFE0,0x84008100
+FMULxdsx,"fmul.dsx $rd, $rs1, $rs2",fmul.dsx,,100001..........10000001001.....,0xFC00FFE0,0x84008120
+FMULxxsx,"fmul.xsx $rd, $rs1, $rs2",fmul.xsx,,100001..........10000001010.....,0xFC00FFE0,0x84008140
+FMULxsds,"fmul.sds $rd, $rs1, $rs2",fmul.sds,,100001..........10000010000.....,0xFC00FFE0,0x84008200
+FMULxdds,"fmul.dds $rd, $rs1, $rs2",fmul.dds,,100001..........10000010001.....,0xFC00FFE0,0x84008220
+FMULxxds,"fmul.xds $rd, $rs1, $rs2",fmul.xds,,100001..........10000010010.....,0xFC00FFE0,0x84008240
+FMULxsdd,"fmul.sdd $rd, $rs1, $rs2",fmul.sdd,,100001..........10000010100.....,0xFC00FFE0,0x84008280
+FMULxddd,"fmul.ddd $rd, $rs1, $rs2",fmul.ddd,,100001..........10000010101.....,0xFC00FFE0,0x840082A0
+FMULxxdd,"fmul.xdd $rd, $rs1, $rs2",fmul.xdd,,100001..........10000010110.....,0xFC00FFE0,0x840082C0
+FMULxsdx,"fmul.sdx $rd, $rs1, $rs2",fmul.sdx,,100001..........10000011000.....,0xFC00FFE0,0x84008300
+FMULxddx,"fmul.ddx $rd, $rs1, $rs2",fmul.ddx,,100001..........10000011001.....,0xFC00FFE0,0x84008320
+FMULxxdx,"fmul.xdx $rd, $rs1, $rs2",fmul.xdx,,100001..........10000011010.....,0xFC00FFE0,0x84008340
+FMULxsxs,"fmul.sxs $rd, $rs1, $rs2",fmul.sxs,,100001..........10000100000.....,0xFC00FFE0,0x84008400
+FMULxdxs,"fmul.dxs $rd, $rs1, $rs2",fmul.dxs,,100001..........10000100001.....,0xFC00FFE0,0x84008420
+FMULxxxs,"fmul.xxs $rd, $rs1, $rs2",fmul.xxs,,100001..........10000100010.....,0xFC00FFE0,0x84008440
+FMULxsxd,"fmul.sxd $rd, $rs1, $rs2",fmul.sxd,,100001..........10000100100.....,0xFC00FFE0,0x84008480
+FMULxdxd,"fmul.dxd $rd, $rs1, $rs2",fmul.dxd,,100001..........10000100101.....,0xFC00FFE0,0x840084A0
+FMULxxxd,"fmul.xxd $rd, $rs1, $rs2",fmul.xxd,,100001..........10000100110.....,0xFC00FFE0,0x840084C0
+FMULxsxx,"fmul.sxx $rd, $rs1, $rs2",fmul.sxx,,100001..........10000101000.....,0xFC00FFE0,0x84008500
+FMULxdxx,"fmul.dxx $rd, $rs1, $rs2",fmul.dxx,,100001..........10000101001.....,0xFC00FFE0,0x84008520
+FMULxxxx,"fmul.xxx $rd, $rs1, $rs2",fmul.xxx,,100001..........10000101010.....,0xFC00FFE0,0x84008540
+FCVTxds,"fcvt.ds $rd, $rs2",fcvt.ds,MC88110,100001.....0000010001000001.....,0xFC1FFFE0,0x84008820
+FCVTxxs,"fcvt.xs $rd, $rs2",fcvt.xs,MC88110,100001.....0000010001000010.....,0xFC1FFFE0,0x84008840
+FCVTxsd,"fcvt.sd $rd, $rs2",fcvt.sd,MC88110,100001.....0000010001000100.....,0xFC1FFFE0,0x84008880
+FCVTxxd,"fcvt.xd $rd, $rs2",fcvt.xd,MC88110,100001.....0000010001000110.....,0xFC1FFFE0,0x840088C0
+FCVTxsx,"fcvt.sx $rd, $rs2",fcvt.sx,MC88110,100001.....0000010001001000.....,0xFC1FFFE0,0x84008900
+FCVTxdx,"fcvt.dx $rd, $rs2",fcvt.dx,MC88110,100001.....0000010001001001.....,0xFC1FFFE0,0x84008920
+FADDxsss,"fadd.sss $rd, $rs1, $rs2",fadd.sss,,100001..........10101000000.....,0xFC00FFE0,0x8400A800
+FADDxdss,"fadd.dss $rd, $rs1, $rs2",fadd.dss,,100001..........10101000001.....,0xFC00FFE0,0x8400A820
+FADDxxss,"fadd.xss $rd, $rs1, $rs2",fadd.xss,,100001..........10101000010.....,0xFC00FFE0,0x8400A840
+FADDxssd,"fadd.ssd $rd, $rs1, $rs2",fadd.ssd,,100001..........10101000100.....,0xFC00FFE0,0x8400A880
+FADDxdsd,"fadd.dsd $rd, $rs1, $rs2",fadd.dsd,,100001..........10101000101.....,0xFC00FFE0,0x8400A8A0
+FADDxxsd,"fadd.xsd $rd, $rs1, $rs2",fadd.xsd,,100001..........10101000110.....,0xFC00FFE0,0x8400A8C0
+FADDxssx,"fadd.ssx $rd, $rs1, $rs2",fadd.ssx,,100001..........10101001000.....,0xFC00FFE0,0x8400A900
+FADDxdsx,"fadd.dsx $rd, $rs1, $rs2",fadd.dsx,,100001..........10101001001.....,0xFC00FFE0,0x8400A920
+FADDxxsx,"fadd.xsx $rd, $rs1, $rs2",fadd.xsx,,100001..........10101001010.....,0xFC00FFE0,0x8400A940
+FADDxsds,"fadd.sds $rd, $rs1, $rs2",fadd.sds,,100001..........10101010000.....,0xFC00FFE0,0x8400AA00
+FADDxdds,"fadd.dds $rd, $rs1, $rs2",fadd.dds,,100001..........10101010001.....,0xFC00FFE0,0x8400AA20
+FADDxxds,"fadd.xds $rd, $rs1, $rs2",fadd.xds,,100001..........10101010010.....,0xFC00FFE0,0x8400AA40
+FADDxsdd,"fadd.sdd $rd, $rs1, $rs2",fadd.sdd,,100001..........10101010100.....,0xFC00FFE0,0x8400AA80
+FADDxddd,"fadd.ddd $rd, $rs1, $rs2",fadd.ddd,,100001..........10101010101.....,0xFC00FFE0,0x8400AAA0
+FADDxxdd,"fadd.xdd $rd, $rs1, $rs2",fadd.xdd,,100001..........10101010110.....,0xFC00FFE0,0x8400AAC0
+FADDxsdx,"fadd.sdx $rd, $rs1, $rs2",fadd.sdx,,100001..........10101011000.....,0xFC00FFE0,0x8400AB00
+FADDxddx,"fadd.ddx $rd, $rs1, $rs2",fadd.ddx,,100001..........10101011001.....,0xFC00FFE0,0x8400AB20
+FADDxxdx,"fadd.xdx $rd, $rs1, $rs2",fadd.xdx,,100001..........10101011010.....,0xFC00FFE0,0x8400AB40
+FADDxsxs,"fadd.sxs $rd, $rs1, $rs2",fadd.sxs,,100001..........10101100000.....,0xFC00FFE0,0x8400AC00
+FADDxdxs,"fadd.dxs $rd, $rs1, $rs2",fadd.dxs,,100001..........10101100001.....,0xFC00FFE0,0x8400AC20
+FADDxxxs,"fadd.xxs $rd, $rs1, $rs2",fadd.xxs,,100001..........10101100010.....,0xFC00FFE0,0x8400AC40
+FADDxsxd,"fadd.sxd $rd, $rs1, $rs2",fadd.sxd,,100001..........10101100100.....,0xFC00FFE0,0x8400AC80
+FADDxdxd,"fadd.dxd $rd, $rs1, $rs2",fadd.dxd,,100001..........10101100101.....,0xFC00FFE0,0x8400ACA0
+FADDxxxd,"fadd.xxd $rd, $rs1, $rs2",fadd.xxd,,100001..........10101100110.....,0xFC00FFE0,0x8400ACC0
+FADDxsxx,"fadd.sxx $rd, $rs1, $rs2",fadd.sxx,,100001..........10101101000.....,0xFC00FFE0,0x8400AD00
+FADDxdxx,"fadd.dxx $rd, $rs1, $rs2",fadd.dxx,,100001..........10101101001.....,0xFC00FFE0,0x8400AD20
+FADDxxxx,"fadd.xxx $rd, $rs1, $rs2",fadd.xxx,,100001..........10101101010.....,0xFC00FFE0,0x8400AD40
+FSUBxsss,"fsub.sss $rd, $rs1, $rs2",fsub.sss,,100001..........10110000000.....,0xFC00FFE0,0x8400B000
+FSUBxdss,"fsub.dss $rd, $rs1, $rs2",fsub.dss,,100001..........10110000001.....,0xFC00FFE0,0x8400B020
+FSUBxxss,"fsub.xss $rd, $rs1, $rs2",fsub.xss,,100001..........10110000010.....,0xFC00FFE0,0x8400B040
+FSUBxssd,"fsub.ssd $rd, $rs1, $rs2",fsub.ssd,,100001..........10110000100.....,0xFC00FFE0,0x8400B080
+FSUBxdsd,"fsub.dsd $rd, $rs1, $rs2",fsub.dsd,,100001..........10110000101.....,0xFC00FFE0,0x8400B0A0
+FSUBxxsd,"fsub.xsd $rd, $rs1, $rs2",fsub.xsd,,100001..........10110000110.....,0xFC00FFE0,0x8400B0C0
+FSUBxssx,"fsub.ssx $rd, $rs1, $rs2",fsub.ssx,,100001..........10110001000.....,0xFC00FFE0,0x8400B100
+FSUBxdsx,"fsub.dsx $rd, $rs1, $rs2",fsub.dsx,,100001..........10110001001.....,0xFC00FFE0,0x8400B120
+FSUBxxsx,"fsub.xsx $rd, $rs1, $rs2",fsub.xsx,,100001..........10110001010.....,0xFC00FFE0,0x8400B140
+FSUBxsds,"fsub.sds $rd, $rs1, $rs2",fsub.sds,,100001..........10110010000.....,0xFC00FFE0,0x8400B200
+FSUBxdds,"fsub.dds $rd, $rs1, $rs2",fsub.dds,,100001..........10110010001.....,0xFC00FFE0,0x8400B220
+FSUBxxds,"fsub.xds $rd, $rs1, $rs2",fsub.xds,,100001..........10110010010.....,0xFC00FFE0,0x8400B240
+FSUBxsdd,"fsub.sdd $rd, $rs1, $rs2",fsub.sdd,,100001..........10110010100.....,0xFC00FFE0,0x8400B280
+FSUBxddd,"fsub.ddd $rd, $rs1, $rs2",fsub.ddd,,100001..........10110010101.....,0xFC00FFE0,0x8400B2A0
+FSUBxxdd,"fsub.xdd $rd, $rs1, $rs2",fsub.xdd,,100001..........10110010110.....,0xFC00FFE0,0x8400B2C0
+FSUBxsdx,"fsub.sdx $rd, $rs1, $rs2",fsub.sdx,,100001..........10110011000.....,0xFC00FFE0,0x8400B300
+FSUBxddx,"fsub.ddx $rd, $rs1, $rs2",fsub.ddx,,100001..........10110011001.....,0xFC00FFE0,0x8400B320
+FSUBxxdx,"fsub.xdx $rd, $rs1, $rs2",fsub.xdx,,100001..........10110011010.....,0xFC00FFE0,0x8400B340
+FSUBxsxs,"fsub.sxs $rd, $rs1, $rs2",fsub.sxs,,100001..........10110100000.....,0xFC00FFE0,0x8400B400
+FSUBxdxs,"fsub.dxs $rd, $rs1, $rs2",fsub.dxs,,100001..........10110100001.....,0xFC00FFE0,0x8400B420
+FSUBxxxs,"fsub.xxs $rd, $rs1, $rs2",fsub.xxs,,100001..........10110100010.....,0xFC00FFE0,0x8400B440
+FSUBxsxd,"fsub.sxd $rd, $rs1, $rs2",fsub.sxd,,100001..........10110100100.....,0xFC00FFE0,0x8400B480
+FSUBxdxd,"fsub.dxd $rd, $rs1, $rs2",fsub.dxd,,100001..........10110100101.....,0xFC00FFE0,0x8400B4A0
+FSUBxxxd,"fsub.xxd $rd, $rs1, $rs2",fsub.xxd,,100001..........10110100110.....,0xFC00FFE0,0x8400B4C0
+FSUBxsxx,"fsub.sxx $rd, $rs1, $rs2",fsub.sxx,,100001..........10110101000.....,0xFC00FFE0,0x8400B500
+FSUBxdxx,"fsub.dxx $rd, $rs1, $rs2",fsub.dxx,,100001..........10110101001.....,0xFC00FFE0,0x8400B520
+FSUBxxxx,"fsub.xxx $rd, $rs1, $rs2",fsub.xxx,,100001..........10110101010.....,0xFC00FFE0,0x8400B540
+FCMPxsss,"fcmp.sss $rd, $rs1, $rs2",fcmp.sss,,100001..........10111000000.....,0xFC00FFE0,0x8400B800
+FCMPUxsss,"fcmpu.sss $rd, $rs1, $rs2",fcmpu.sss,MC88110,100001..........10111000001.....,0xFC00FFE0,0x8400B820
+FCMPxssd,"fcmp.ssd $rd, $rs1, $rs2",fcmp.ssd,,100001..........10111000100.....,0xFC00FFE0,0x8400B880
+FCMPUxssd,"fcmpu.ssd $rd, $rs1, $rs2",fcmpu.ssd,MC88110,100001..........10111000101.....,0xFC00FFE0,0x8400B8A0
+FCMPxssx,"fcmp.ssx $rd, $rs1, $rs2",fcmp.ssx,,100001..........10111001000.....,0xFC00FFE0,0x8400B900
+FCMPUxssx,"fcmpu.ssx $rd, $rs1, $rs2",fcmpu.ssx,MC88110,100001..........10111001001.....,0xFC00FFE0,0x8400B920
+FCMPxsds,"fcmp.sds $rd, $rs1, $rs2",fcmp.sds,,100001..........10111010000.....,0xFC00FFE0,0x8400BA00
+FCMPUxsds,"fcmpu.sds $rd, $rs1, $rs2",fcmpu.sds,MC88110,100001..........10111010001.....,0xFC00FFE0,0x8400BA20
+FCMPxsdd,"fcmp.sdd $rd, $rs1, $rs2",fcmp.sdd,,100001..........10111010100.....,0xFC00FFE0,0x8400BA80
+FCMPUxsdd,"fcmpu.sdd $rd, $rs1, $rs2",fcmpu.sdd,MC88110,100001..........10111010101.....,0xFC00FFE0,0x8400BAA0
+FCMPxsdx,"fcmp.sdx $rd, $rs1, $rs2",fcmp.sdx,,100001..........10111011000.....,0xFC00FFE0,0x8400BB00
+FCMPUxsdx,"fcmpu.sdx $rd, $rs1, $rs2",fcmpu.sdx,MC88110,100001..........10111011001.....,0xFC00FFE0,0x8400BB20
+FCMPxsxs,"fcmp.sxs $rd, $rs1, $rs2",fcmp.sxs,,100001..........10111100000.....,0xFC00FFE0,0x8400BC00
+FCMPUxsxs,"fcmpu.sxs $rd, $rs1, $rs2",fcmpu.sxs,MC88110,100001..........10111100001.....,0xFC00FFE0,0x8400BC20
+FCMPxsxd,"fcmp.sxd $rd, $rs1, $rs2",fcmp.sxd,,100001..........10111100100.....,0xFC00FFE0,0x8400BC80
+FCMPUxsxd,"fcmpu.sxd $rd, $rs1, $rs2",fcmpu.sxd,MC88110,100001..........10111100101.....,0xFC00FFE0,0x8400BCA0
+FCMPxsxx,"fcmp.sxx $rd, $rs1, $rs2",fcmp.sxx,,100001..........10111101000.....,0xFC00FFE0,0x8400BD00
+FCMPUxsxx,"fcmpu.sxx $rd, $rs1, $rs2",fcmpu.sxx,MC88110,100001..........10111101001.....,0xFC00FFE0,0x8400BD20
+MOVrxs,"mov.s $rd, $rs2",mov.s,MC88110,100001.....0000011000000000.....,0xFC1FFFE0,0x8400C000
+MOVrxd,"mov.d $rd, $rs2",mov.d,MC88110,100001.....0000011000000100.....,0xFC1FFFE0,0x8400C080
+MOVxx,"mov $rd, $rs2",mov,MC88110,100001.....0000011000011100.....,0xFC1FFFE0,0x8400C380
+INTxss,"int.ss $rd, $rs2",int.ss,,100001.....0000011001000000.....,0xFC1FFFE0,0x8400C800
+INTxsd,"int.sd $rd, $rs2",int.sd,,100001.....0000011001000100.....,0xFC1FFFE0,0x8400C880
+INTxsx,"int.sx $rd, $rs2",int.sx,,100001.....0000011001001000.....,0xFC1FFFE0,0x8400C900
+NINTxss,"nint.ss $rd, $rs2",nint.ss,,100001.....0000011010000000.....,0xFC1FFFE0,0x8400D000
+NINTxsd,"nint.sd $rd, $rs2",nint.sd,,100001.....0000011010000100.....,0xFC1FFFE0,0x8400D080
+NINTxsx,"nint.sx $rd, $rs2",nint.sx,,100001.....0000011010001000.....,0xFC1FFFE0,0x8400D100
+TRNCxss,"trnc.ss $rd, $rs2",trnc.ss,,100001.....0000011011000000.....,0xFC1FFFE0,0x8400D800
+TRNCxsd,"trnc.sd $rd, $rs2",trnc.sd,,100001.....0000011011000100.....,0xFC1FFFE0,0x8400D880
+TRNCxsx,"trnc.sx $rd, $rs2",trnc.sx,,100001.....0000011011001000.....,0xFC1FFFE0,0x8400D900
+FDIVxsss,"fdiv.sss $rd, $rs1, $rs2",fdiv.sss,,100001..........11110000000.....,0xFC00FFE0,0x8400F000
+FDIVxdss,"fdiv.dss $rd, $rs1, $rs2",fdiv.dss,,100001..........11110000001.....,0xFC00FFE0,0x8400F020
+FDIVxxss,"fdiv.xss $rd, $rs1, $rs2",fdiv.xss,,100001..........11110000010.....,0xFC00FFE0,0x8400F040
+FDIVxssd,"fdiv.ssd $rd, $rs1, $rs2",fdiv.ssd,,100001..........11110000100.....,0xFC00FFE0,0x8400F080
+FDIVxdsd,"fdiv.dsd $rd, $rs1, $rs2",fdiv.dsd,,100001..........11110000101.....,0xFC00FFE0,0x8400F0A0
+FDIVxxsd,"fdiv.xsd $rd, $rs1, $rs2",fdiv.xsd,,100001..........11110000110.....,0xFC00FFE0,0x8400F0C0
+FDIVxssx,"fdiv.ssx $rd, $rs1, $rs2",fdiv.ssx,,100001..........11110001000.....,0xFC00FFE0,0x8400F100
+FDIVxdsx,"fdiv.dsx $rd, $rs1, $rs2",fdiv.dsx,,100001..........11110001001.....,0xFC00FFE0,0x8400F120
+FDIVxxsx,"fdiv.xsx $rd, $rs1, $rs2",fdiv.xsx,,100001..........11110001010.....,0xFC00FFE0,0x8400F140
+FDIVxsds,"fdiv.sds $rd, $rs1, $rs2",fdiv.sds,,100001..........11110010000.....,0xFC00FFE0,0x8400F200
+FDIVxdds,"fdiv.dds $rd, $rs1, $rs2",fdiv.dds,,100001..........11110010001.....,0xFC00FFE0,0x8400F220
+FDIVxxds,"fdiv.xds $rd, $rs1, $rs2",fdiv.xds,,100001..........11110010010.....,0xFC00FFE0,0x8400F240
+FDIVxsdd,"fdiv.sdd $rd, $rs1, $rs2",fdiv.sdd,,100001..........11110010100.....,0xFC00FFE0,0x8400F280
+FDIVxddd,"fdiv.ddd $rd, $rs1, $rs2",fdiv.ddd,,100001..........11110010101.....,0xFC00FFE0,0x8400F2A0
+FDIVxxdd,"fdiv.xdd $rd, $rs1, $rs2",fdiv.xdd,,100001..........11110010110.....,0xFC00FFE0,0x8400F2C0
+FDIVxsdx,"fdiv.sdx $rd, $rs1, $rs2",fdiv.sdx,,100001..........11110011000.....,0xFC00FFE0,0x8400F300
+FDIVxddx,"fdiv.ddx $rd, $rs1, $rs2",fdiv.ddx,,100001..........11110011001.....,0xFC00FFE0,0x8400F320
+FDIVxxdx,"fdiv.xdx $rd, $rs1, $rs2",fdiv.xdx,,100001..........11110011010.....,0xFC00FFE0,0x8400F340
+FDIVxsxs,"fdiv.sxs $rd, $rs1, $rs2",fdiv.sxs,,100001..........11110100000.....,0xFC00FFE0,0x8400F400
+FDIVxdxs,"fdiv.dxs $rd, $rs1, $rs2",fdiv.dxs,,100001..........11110100001.....,0xFC00FFE0,0x8400F420
+FDIVxxxs,"fdiv.xxs $rd, $rs1, $rs2",fdiv.xxs,,100001..........11110100010.....,0xFC00FFE0,0x8400F440
+FDIVxsxd,"fdiv.sxd $rd, $rs1, $rs2",fdiv.sxd,,100001..........11110100100.....,0xFC00FFE0,0x8400F480
+FDIVxdxd,"fdiv.dxd $rd, $rs1, $rs2",fdiv.dxd,,100001..........11110100101.....,0xFC00FFE0,0x8400F4A0
+FDIVxxxd,"fdiv.xxd $rd, $rs1, $rs2",fdiv.xxd,,100001..........11110100110.....,0xFC00FFE0,0x8400F4C0
+FDIVxsxx,"fdiv.sxx $rd, $rs1, $rs2",fdiv.sxx,,100001..........11110101000.....,0xFC00FFE0,0x8400F500
+FDIVxdxx,"fdiv.dxx $rd, $rs1, $rs2",fdiv.dxx,,100001..........11110101001.....,0xFC00FFE0,0x8400F520
+FDIVxxxx,"fdiv.xxx $rd, $rs1, $rs2",fdiv.xxx,,100001..........11110101010.....,0xFC00FFE0,0x8400F540
+FSQRTxss,"fsqrt.ss $rd, $rs2",fsqrt.ss,MC88110,100001.....0000011111000000.....,0xFC1FFFE0,0x8400F800
+FSQRTxds,"fsqrt.ds $rd, $rs2",fsqrt.ds,MC88110,100001.....0000011111000001.....,0xFC1FFFE0,0x8400F820
+FSQRTxxs,"fsqrt.xs $rd, $rs2",fsqrt.xs,MC88110,100001.....0000011111000010.....,0xFC1FFFE0,0x8400F840
+FSQRTxsd,"fsqrt.sd $rd, $rs2",fsqrt.sd,MC88110,100001.....0000011111000100.....,0xFC1FFFE0,0x8400F880
+FSQRTxdd,"fsqrt.dd $rd, $rs2",fsqrt.dd,MC88110,100001.....0000011111000101.....,0xFC1FFFE0,0x8400F8A0
+FSQRTxxd,"fsqrt.xd $rd, $rs2",fsqrt.xd,MC88110,100001.....0000011111000110.....,0xFC1FFFE0,0x8400F8C0
+FSQRTxsx,"fsqrt.sx $rd, $rs2",fsqrt.sx,MC88110,100001.....0000011111001000.....,0xFC1FFFE0,0x8400F900
+FSQRTxdx,"fsqrt.dx $rd, $rs2",fsqrt.dx,MC88110,100001.....0000011111001001.....,0xFC1FFFE0,0x8400F920
+FSQRTxxx,"fsqrt.xx $rd, $rs2",fsqrt.xx,MC88110,100001.....0000011111001010.....,0xFC1FFFE0,0x8400F940
+PMUL,"pmul $rd, $rs1, $rs2",pmul,Graphics,100010..........00000000000.....,0xFC00FFE0,0x88000000
+PADDb,"padd.b $rd, $rs1, $rs2",padd.b,Graphics,100010..........00100000001.....,0xFC00FFE0,0x88002020
+PADDh,"padd.h $rd, $rs1, $rs2",padd.h,Graphics,100010..........00100000010.....,0xFC00FFE0,0x88002040
+PADD,"padd $rd, $rs1, $rs2",padd,Graphics,100010..........00100000011.....,0xFC00FFE0,0x88002060
+PADDSub,"padds.u.b $rd, $rs1, $rs2",padds.u.b,Graphics,100010..........00100000101.....,0xFC00FFE0,0x880020A0
+PADDSuh,"padds.u.h $rd, $rs1, $rs2",padds.u.h,Graphics,100010..........00100000110.....,0xFC00FFE0,0x880020C0
+PADDSu,"padds.u $rd, $rs1, $rs2",padds.u,Graphics,100010..........00100000111.....,0xFC00FFE0,0x880020E0
+PADDSusb,"padds.us.b $rd, $rs1, $rs2",padds.us.b,Graphics,100010..........00100001001.....,0xFC00FFE0,0x88002120
+PADDSush,"padds.us.h $rd, $rs1, $rs2",padds.us.h,Graphics,100010..........00100001010.....,0xFC00FFE0,0x88002140
+PADDSus,"padds.us $rd, $rs1, $rs2",padds.us,Graphics,100010..........00100001011.....,0xFC00FFE0,0x88002160
+PADDSsb,"padds.s.b $rd, $rs1, $rs2",padds.s.b,Graphics,100010..........00100001101.....,0xFC00FFE0,0x880021A0
+PADDSsh,"padds.s.h $rd, $rs1, $rs2",padds.s.h,Graphics,100010..........00100001110.....,0xFC00FFE0,0x880021C0
+PADDSs,"padds.s $rd, $rs1, $rs2",padds.s,Graphics,100010..........00100001111.....,0xFC00FFE0,0x880021E0
+PSUBb,"psub.b $rd, $rs1, $rs2",psub.b,Graphics,100010..........00110000001.....,0xFC00FFE0,0x88003020
+PSUBh,"psub.h $rd, $rs1, $rs2",psub.h,Graphics,100010..........00110000010.....,0xFC00FFE0,0x88003040
+PSUB,"psub $rd, $rs1, $rs2",psub,Graphics,100010..........00110000011.....,0xFC00FFE0,0x88003060
+PSUBSub,"psubs.u.b $rd, $rs1, $rs2",psubs.u.b,Graphics,100010..........00110000101.....,0xFC00FFE0,0x880030A0
+PSUBSuh,"psubs.u.h $rd, $rs1, $rs2",psubs.u.h,Graphics,100010..........00110000110.....,0xFC00FFE0,0x880030C0
+PSUBSu,"psubs.u $rd, $rs1, $rs2",psubs.u,Graphics,100010..........00110000111.....,0xFC00FFE0,0x880030E0
+PSUBSusb,"psubs.us.b $rd, $rs1, $rs2",psubs.us.b,Graphics,100010..........00110001001.....,0xFC00FFE0,0x88003120
+PSUBSush,"psubs.us.h $rd, $rs1, $rs2",psubs.us.h,Graphics,100010..........00110001010.....,0xFC00FFE0,0x88003140
+PSUBSus,"psubs.us $rd, $rs1, $rs2",psubs.us,Graphics,100010..........00110001011.....,0xFC00FFE0,0x88003160
+PSUBSsb,"psubs.s.b $rd, $rs1, $rs2",psubs.s.b,Graphics,100010..........00110001101.....,0xFC00FFE0,0x880031A0
+PSUBSsh,"psubs.s.h $rd, $rs1, $rs2",psubs.s.h,Graphics,100010..........00110001110.....,0xFC00FFE0,0x880031C0
+PSUBSs,"psubs.s $rd, $rs1, $rs2",psubs.s,Graphics,100010..........00110001111.....,0xFC00FFE0,0x880031E0
+PCMP,"pcmp $rd, $rs1, $rs2",pcmp,Graphics,100010..........00111000011.....,0xFC00FFE0,0x88003860
+PPACK32b,"ppack.32.b $rd, $rs1, $rs2",ppack.32.b,Graphics,100010..........01100001011.....,0xFC00FFE0,0x88006160
+PPACK16h,"ppack.16.h $rd, $rs1, $rs2",ppack.16.h,Graphics,100010..........01100010010.....,0xFC00FFE0,0x88006240
+PPACK32h,"ppack.32.h $rd, $rs1, $rs2",ppack.32.h,Graphics,100010..........01100010011.....,0xFC00FFE0,0x88006260
+PPACK8,"ppack.8 $rd, $rs1, $rs2",ppack.8,Graphics,100010..........01100100001.....,0xFC00FFE0,0x88006420
+PPACK16,"ppack.16 $rd, $rs1, $rs2",ppack.16,Graphics,100010..........01100100010.....,0xFC00FFE0,0x88006440
+PPACK32,"ppack.32 $rd, $rs1, $rs2",ppack.32,Graphics,100010..........01100100011.....,0xFC00FFE0,0x88006460
+PUNPKn,"punpk.n $rd, $rs1",punpk.n,Graphics,100010..........0110100000000000,0xFC00FFFF,0x88006800
+PUNPKb,"punpk.b $rd, $rs1",punpk.b,Graphics,100010..........0110100000100000,0xFC00FFFF,0x88006820
+PUNPKh,"punpk.h $rd, $rs1",punpk.h,Graphics,100010..........0110100001000000,0xFC00FFFF,0x88006840
+PROTri,"prot $rd, $rs1, $o6",prot,Graphics,100010..........01110....0000000,0xFC00F87F,0x88007000
+PROTrr,"prot $rd, $rs1, $rs2",prot,Graphics,100010..........01111000000.....,0xFC00FFE0,0x88007800
+BR,br $d26,br,,110000..........................,0xFC000000,0xC0000000
+BRn,br.n $d26,br.n,,110001..........................,0xFC000000,0xC4000000
+BSR,bsr $d26,bsr,,110010..........................,0xFC000000,0xC8000000
+BSRn,bsr.n $d26,bsr.n,,110011..........................,0xFC000000,0xCC000000
+BB0,"bb0 $m5, $rs1, $d16",bb0,,110100..........................,0xFC000000,0xD0000000
+BB0n,"bb0.n $m5, $rs1, $d16",bb0.n,,110101..........................,0xFC000000,0xD4000000
+BB1,"bb1 $m5, $rs1, $d16",bb1,,110110..........................,0xFC000000,0xD8000000
+BB1n,"bb1.n $m5, $rs1, $d16",bb1.n,,110111..........................,0xFC000000,0xDC000000
+BCND,"bcnd $m5, $rs1, $d16",bcnd,,111010..........................,0xFC000000,0xE8000000
+BCNDn,"bcnd.n $m5, $rs1, $d16",bcnd.n,,111011..........................,0xFC000000,0xEC000000
+LDxxud,"ld.d $rd, $rs1, $rs2",ld.d,MC88110,111100..........00010000000.....,0xFC00FFE0,0xF0001000
+LDxxudu,"ld.d.usr $rd, $rs1, $rs2",ld.d.usr,MC88110,111100..........00010001000.....,0xFC00FFE0,0xF0001100
+LDxxsd,"ld.d $rd, $rs1[$rs2]",ld.d,MC88110,111100..........00010010000.....,0xFC00FFE0,0xF0001200
+LDxxsdu,"ld.d.usr $rd, $rs1[$rs2]",ld.d.usr,MC88110,111100..........00010011000.....,0xFC00FFE0,0xF0001300
+LDxxuw,"ld $rd, $rs1, $rs2",ld,MC88110,111100..........00010100000.....,0xFC00FFE0,0xF0001400
+LDxxuwu,"ld.usr $rd, $rs1, $rs2",ld.usr,MC88110,111100..........00010101000.....,0xFC00FFE0,0xF0001500
+LDxxsw,"ld $rd, $rs1[$rs2]",ld,MC88110,111100..........00010110000.....,0xFC00FFE0,0xF0001600
+LDxxswu,"ld.usr $rd, $rs1[$rs2]",ld.usr,MC88110,111100..........00010111000.....,0xFC00FFE0,0xF0001700
+LDxxuq,"ld.x $rd, $rs1, $rs2",ld.x,MC88110,111100..........00011000000.....,0xFC00FFE0,0xF0001800
+LDxxuqu,"ld.x.usr $rd, $rs1, $rs2",ld.x.usr,MC88110,111100..........00011001000.....,0xFC00FFE0,0xF0001900
+LDxxsq,"ld.x $rd, $rs1[$rs2]",ld.x,MC88110,111100..........00011010000.....,0xFC00FFE0,0xF0001A00
+LDxxsqu,"ld.x.usr $rd, $rs1[$rs2]",ld.x.usr,MC88110,111100..........00011011000.....,0xFC00FFE0,0xF0001B00
+STxrud,"st.d $rd, $rs1, $rs2",st.d,MC88110,111100..........00100000000.....,0xFC00FFE0,0xF0002000
+STxrudt,"st.d.wt $rd, $rs1, $rs2",st.d.wt,MC88110,111100..........00100000100.....,0xFC00FFE0,0xF0002080
+STxrudu,"st.d.usr $rd, $rs1, $rs2",st.d.usr,MC88110,111100..........00100001000.....,0xFC00FFE0,0xF0002100
+STxrudut,"st.d.usr.wt $rd, $rs1, $rs2",st.d.usr.wt,MC88110,111100..........00100001100.....,0xFC00FFE0,0xF0002180
+STxrsd,"st.d $rd, $rs1[$rs2]",st.d,MC88110,111100..........00100010000.....,0xFC00FFE0,0xF0002200
+STxrsdt,"st.d.wt $rd, $rs1[$rs2]",st.d.wt,MC88110,111100..........00100010100.....,0xFC00FFE0,0xF0002280
+STxrsdu,"st.d.usr $rd, $rs1[$rs2]",st.d.usr,MC88110,111100..........00100011000.....,0xFC00FFE0,0xF0002300
+STxrsdut,"st.d.usr.wt $rd, $rs1[$rs2]",st.d.usr.wt,MC88110,111100..........00100011100.....,0xFC00FFE0,0xF0002380
+STxrus,"st $rd, $rs1, $rs2",st,MC88110,111100..........00100100000.....,0xFC00FFE0,0xF0002400
+STxrust,"st.wt $rd, $rs1, $rs2",st.wt,MC88110,111100..........00100100100.....,0xFC00FFE0,0xF0002480
+STxrusu,"st.usr $rd, $rs1, $rs2",st.usr,MC88110,111100..........00100101000.....,0xFC00FFE0,0xF0002500
+STxrusut,"st.usr.wt $rd, $rs1, $rs2",st.usr.wt,MC88110,111100..........00100101100.....,0xFC00FFE0,0xF0002580
+STxrss,"st $rd, $rs1[$rs2]",st,MC88110,111100..........00100110000.....,0xFC00FFE0,0xF0002600
+STxrsst,"st.wt $rd, $rs1[$rs2]",st.wt,MC88110,111100..........00100110100.....,0xFC00FFE0,0xF0002680
+STxrssu,"st.usr $rd, $rs1[$rs2]",st.usr,MC88110,111100..........00100111000.....,0xFC00FFE0,0xF0002700
+STxrssut,"st.usr.wt $rd, $rs1[$rs2]",st.usr.wt,MC88110,111100..........00100111100.....,0xFC00FFE0,0xF0002780
+STxrux,"st.x $rd, $rs1, $rs2",st.x,MC88110,111100..........00101000000.....,0xFC00FFE0,0xF0002800
+STxruxt,"st.x.wt $rd, $rs1, $rs2",st.x.wt,MC88110,111100..........00101000100.....,0xFC00FFE0,0xF0002880
+STxruxu,"st.x.usr $rd, $rs1, $rs2",st.x.usr,MC88110,111100..........00101001000.....,0xFC00FFE0,0xF0002900
+STxruxut,"st.x.usr.wt $rd, $rs1, $rs2",st.x.usr.wt,MC88110,111100..........00101001100.....,0xFC00FFE0,0xF0002980
+STxrsx,"st.x $rd, $rs1[$rs2]",st.x,MC88110,111100..........00101010000.....,0xFC00FFE0,0xF0002A00
+STxrsxt,"st.x.wt $rd, $rs1[$rs2]",st.x.wt,MC88110,111100..........00101010100.....,0xFC00FFE0,0xF0002A80
+STxrsxu,"st.x.usr $rd, $rs1[$rs2]",st.x.usr,MC88110,111100..........00101011000.....,0xFC00FFE0,0xF0002B00
+STxrsxut,"st.x.usr.wt $rd, $rs1[$rs2]",st.x.usr.wt,MC88110,111100..........00101011100.....,0xFC00FFE0,0xF0002B80
+CLRrwo,"clr $rd, $rs1, $w5<$o5>",clr,,111100..........100000..........,0xFC00FC00,0xF0008000
+SETrwo,"set $rd, $rs1, $w5<$o5>",set,,111100..........100010..........,0xFC00FC00,0xF0008800
+EXTrwo,"ext $rd, $rs1, $w5<$o5>",ext,,111100..........100100..........,0xFC00FC00,0xF0009000
+EXTUrwo,"extu $rd, $rs1, $w5<$o5>",extu,,111100..........100110..........,0xFC00FC00,0xF0009800
+MAKrwo,"mak $rd, $rs1, $w5<$o5>",mak,,111100..........101000..........,0xFC00FC00,0xF000A000
+ROTrwo,"rot $rd, $rs1, <$o5>",rot,,111100..........10101000000.....,0xFC00FFE0,0xF000A800
+TB0,"tb0 $b5, $rs1, $vec9",tb0,,111100..........1101000.........,0xFC00FE00,0xF000D000
+TB1,"tb1 $b5, $rs1, $vec9",tb1,,111100..........1101100.........,0xFC00FE00,0xF000D800
+TCND,"tcnd $m5, $rs1, $vec9",tcnd,,111100..........1110100.........,0xFC00FE00,0xF000E800
+XMEMurrub,"xmem.bu $rd, $rs1, $rs2",xmem.bu,,111101..........00000000000.....,0xFC00FFE0,0xF4000000
+XMEMurrubu,"xmem.bu.usr $rd, $rs1, $rs2",xmem.bu.usr,,111101..........00000001000.....,0xFC00FFE0,0xF4000100
+XMEMurrsb,"xmem.bu $rd, $rs1[$rs2]",xmem.bu,,111101..........00000010000.....,0xFC00FFE0,0xF4000200
+XMEMurrsbu,"xmem.bu.usr $rd, $rs1[$rs2]",xmem.bu.usr,,111101..........00000011000.....,0xFC00FFE0,0xF4000300
+XMEMurruh,"xmem $rd, $rs1, $rs2",xmem,,111101..........00000100000.....,0xFC00FFE0,0xF4000400
+XMEMurruhu,"xmem.usr $rd, $rs1, $rs2",xmem.usr,,111101..........00000101000.....,0xFC00FFE0,0xF4000500
+XMEMurrsh,"xmem $rd, $rs1[$rs2]",xmem,,111101..........00000110000.....,0xFC00FFE0,0xF4000600
+XMEMurrshu,"xmem.usr $rd, $rs1[$rs2]",xmem.usr,,111101..........00000111000.....,0xFC00FFE0,0xF4000700
+LDurruh,"ld.hu $rd, $rs1, $rs2",ld.hu,,111101..........00001000000.....,0xFC00FFE0,0xF4000800
+LDurruhu,"ld.hu.usr $rd, $rs1, $rs2",ld.hu.usr,,111101..........00001001000.....,0xFC00FFE0,0xF4000900
+LDurrsh,"ld.hu $rd, $rs1[$rs2]",ld.hu,,111101..........00001010000.....,0xFC00FFE0,0xF4000A00
+LDurrshu,"ld.hu.usr $rd, $rs1[$rs2]",ld.hu.usr,,111101..........00001011000.....,0xFC00FFE0,0xF4000B00
+LDurrub,"ld.bu $rd, $rs1, $rs2",ld.bu,,111101..........00001100000.....,0xFC00FFE0,0xF4000C00
+LDurrubu,"ld.bu.usr $rd, $rs1, $rs2",ld.bu.usr,,111101..........00001101000.....,0xFC00FFE0,0xF4000D00
+LDurrsb,"ld.bu $rd, $rs1[$rs2]",ld.bu,,111101..........00001110000.....,0xFC00FFE0,0xF4000E00
+LDurrsbu,"ld.bu.usr $rd, $rs1[$rs2]",ld.bu.usr,,111101..........00001111000.....,0xFC00FFE0,0xF4000F00
+LDrrud,"ld.d $rd, $rs1, $rs2",ld.d,,111101..........00010000000.....,0xFC00FFE0,0xF4001000
+LDrrudu,"ld.d.usr $rd, $rs1, $rs2",ld.d.usr,,111101..........00010001000.....,0xFC00FFE0,0xF4001100
+LDrrsd,"ld.d $rd, $rs1[$rs2]",ld.d,,111101..........00010010000.....,0xFC00FFE0,0xF4001200
+LDrrsdu,"ld.d.usr $rd, $rs1[$rs2]",ld.d.usr,,111101..........00010011000.....,0xFC00FFE0,0xF4001300
+LDrruw,"ld $rd, $rs1, $rs2",ld,,111101..........00010100000.....,0xFC00FFE0,0xF4001400
+LDrruwu,"ld.usr $rd, $rs1, $rs2",ld.usr,,111101..........00010101000.....,0xFC00FFE0,0xF4001500
+LDrrsw,"ld $rd, $rs1[$rs2]",ld,,111101..........00010110000.....,0xFC00FFE0,0xF4001600
+LDrrswu,"ld.usr $rd, $rs1[$rs2]",ld.usr,,111101..........00010111000.....,0xFC00FFE0,0xF4001700
+LDrruh,"ld.h $rd, $rs1, $rs2",ld.h,,111101..........00011000000.....,0xFC00FFE0,0xF4001800
+LDrruhu,"ld.h.usr $rd, $rs1, $rs2",ld.h.usr,,111101..........00011001000.....,0xFC00FFE0,0xF4001900
+LDrrsh,"ld.h $rd, $rs1[$rs2]",ld.h,,111101..........00011010000.....,0xFC00FFE0,0xF4001A00
+LDrrshu,"ld.h.usr $rd, $rs1[$rs2]",ld.h.usr,,111101..........00011011000.....,0xFC00FFE0,0xF4001B00
+LDrrub,"ld.b $rd, $rs1, $rs2",ld.b,,111101..........00011100000.....,0xFC00FFE0,0xF4001C00
+LDrrubu,"ld.b.usr $rd, $rs1, $rs2",ld.b.usr,,111101..........00011101000.....,0xFC00FFE0,0xF4001D00
+LDrrsb,"ld.b $rd, $rs1[$rs2]",ld.b,,111101..........00011110000.....,0xFC00FFE0,0xF4001E00
+LDrrsbu,"ld.b.usr $rd, $rs1[$rs2]",ld.b.usr,,111101..........00011111000.....,0xFC00FFE0,0xF4001F00
+STrrud,"st.d $rd, $rs1, $rs2",st.d,,111101..........00100000000.....,0xFC00FFE0,0xF4002000
+STrrudt,"st.d.wt $rd, $rs1, $rs2",st.d.wt,,111101..........00100000100.....,0xFC00FFE0,0xF4002080
+STrrudu,"st.d.usr $rd, $rs1, $rs2",st.d.usr,,111101..........00100001000.....,0xFC00FFE0,0xF4002100
+STrrudut,"st.d.usr.wt $rd, $rs1, $rs2",st.d.usr.wt,,111101..........00100001100.....,0xFC00FFE0,0xF4002180
+STrrsd,"st.d $rd, $rs1[$rs2]",st.d,,111101..........00100010000.....,0xFC00FFE0,0xF4002200
+STrrsdt,"st.d.wt $rd, $rs1[$rs2]",st.d.wt,,111101..........00100010100.....,0xFC00FFE0,0xF4002280
+STrrsdu,"st.d.usr $rd, $rs1[$rs2]",st.d.usr,,111101..........00100011000.....,0xFC00FFE0,0xF4002300
+STrrsdut,"st.d.usr.wt $rd, $rs1[$rs2]",st.d.usr.wt,,111101..........00100011100.....,0xFC00FFE0,0xF4002380
+STrruw,"st $rd, $rs1, $rs2",st,,111101..........00100100000.....,0xFC00FFE0,0xF4002400
+STrruwt,"st.wt $rd, $rs1, $rs2",st.wt,,111101..........00100100100.....,0xFC00FFE0,0xF4002480
+STrruwu,"st.usr $rd, $rs1, $rs2",st.usr,,111101..........00100101000.....,0xFC00FFE0,0xF4002500
+STrruwut,"st.usr.wt $rd, $rs1, $rs2",st.usr.wt,,111101..........00100101100.....,0xFC00FFE0,0xF4002580
+STrrsw,"st $rd, $rs1[$rs2]",st,,111101..........00100110000.....,0xFC00FFE0,0xF4002600
+STrrswt,"st.wt $rd, $rs1[$rs2]",st.wt,,111101..........00100110100.....,0xFC00FFE0,0xF4002680
+STrrswu,"st.usr $rd, $rs1[$rs2]",st.usr,,111101..........00100111000.....,0xFC00FFE0,0xF4002700
+STrrswut,"st.usr.wt $rd, $rs1[$rs2]",st.usr.wt,,111101..........00100111100.....,0xFC00FFE0,0xF4002780
+STrruh,"st.h $rd, $rs1, $rs2",st.h,,111101..........00101000000.....,0xFC00FFE0,0xF4002800
+STrruht,"st.h.wt $rd, $rs1, $rs2",st.h.wt,,111101..........00101000100.....,0xFC00FFE0,0xF4002880
+STrruhu,"st.h.usr $rd, $rs1, $rs2",st.h.usr,,111101..........00101001000.....,0xFC00FFE0,0xF4002900
+STrruhut,"st.h.usr.wt $rd, $rs1, $rs2",st.h.usr.wt,,111101..........00101001100.....,0xFC00FFE0,0xF4002980
+STrrsh,"st.h $rd, $rs1[$rs2]",st.h,,111101..........00101010000.....,0xFC00FFE0,0xF4002A00
+STrrsht,"st.h.wt $rd, $rs1[$rs2]",st.h.wt,,111101..........00101010100.....,0xFC00FFE0,0xF4002A80
+STrrshu,"st.h.usr $rd, $rs1[$rs2]",st.h.usr,,111101..........00101011000.....,0xFC00FFE0,0xF4002B00
+STrrshut,"st.h.usr.wt $rd, $rs1[$rs2]",st.h.usr.wt,,111101..........00101011100.....,0xFC00FFE0,0xF4002B80
+STrrub,"st.b $rd, $rs1, $rs2",st.b,,111101..........00101100000.....,0xFC00FFE0,0xF4002C00
+STrrubt,"st.b.wt $rd, $rs1, $rs2",st.b.wt,,111101..........00101100100.....,0xFC00FFE0,0xF4002C80
+STrrubu,"st.b.usr $rd, $rs1, $rs2",st.b.usr,,111101..........00101101000.....,0xFC00FFE0,0xF4002D00
+STrrubut,"st.b.usr.wt $rd, $rs1, $rs2",st.b.usr.wt,,111101..........00101101100.....,0xFC00FFE0,0xF4002D80
+STrrsb,"st.b $rd, $rs1[$rs2]",st.b,,111101..........00101110000.....,0xFC00FFE0,0xF4002E00
+STrrsbt,"st.b.wt $rd, $rs1[$rs2]",st.b.wt,,111101..........00101110100.....,0xFC00FFE0,0xF4002E80
+STrrsbu,"st.b.usr $rd, $rs1[$rs2]",st.b.usr,,111101..........00101111000.....,0xFC00FFE0,0xF4002F00
+STrrsbut,"st.b.usr.wt $rd, $rs1[$rs2]",st.b.usr.wt,,111101..........00101111100.....,0xFC00FFE0,0xF4002F80
+LDAdu,"lda.d $rd, $rs1, $rs2",lda.d,NotMC88110,111101..........00110000000.....,0xFC00FFE0,0xF4003000
+LDAds,"lda.d $rd, $rs1[$rs2]",lda.d,,111101..........00110010000.....,0xFC00FFE0,0xF4003200
+LDAwu,"lda $rd, $rs1, $rs2",lda,NotMC88110,111101..........00110100000.....,0xFC00FFE0,0xF4003400
+LDAws,"lda $rd, $rs1[$rs2]",lda,,111101..........00110110000.....,0xFC00FFE0,0xF4003600
+LDAhu,"lda.h $rd, $rs1, $rs2",lda.h,NotMC88110,111101..........00111000000.....,0xFC00FFE0,0xF4003800
+LDAhs,"lda.h $rd, $rs1[$rs2]",lda.h,,111101..........00111010000.....,0xFC00FFE0,0xF4003A00
+LDAbu,"lda.b $rd, $rs1, $rs2",lda.b,NotMC88110,111101..........00111100000.....,0xFC00FFE0,0xF4003C00
+LDAbs,"lda.b $rd, $rs1[$rs2]",lda.b,NotMC88110,111101..........00111110000.....,0xFC00FFE0,0xF4003E00
+LDAxs,"lda.x $rd, $rs1[$rs2]",lda.x,MC88110,111101..........00111110000.....,0xFC00FFE0,0xF4003E00
+ANDrr,"and $rd, $rs1, $rs2",and,,111101..........01000000000.....,0xFC00FFE0,0xF4004000
+ANDrrc,"and.c $rd, $rs1, $rs2",and.c,,111101..........01000100000.....,0xFC00FFE0,0xF4004400
+XORrr,"xor $rd, $rs1, $rs2",xor,,111101..........01010000000.....,0xFC00FFE0,0xF4005000
+XORrrc,"xor.c $rd, $rs1, $rs2",xor.c,,111101..........01010100000.....,0xFC00FFE0,0xF4005400
+ORrr,"or $rd, $rs1, $rs2",or,,111101..........01011000000.....,0xFC00FFE0,0xF4005800
+ORrrc,"or.c $rd, $rs1, $rs2",or.c,,111101..........01011100000.....,0xFC00FFE0,0xF4005C00
+ADDUrr,"addu $rd, $rs1, $rs2",addu,,111101..........01100000000.....,0xFC00FFE0,0xF4006000
+ADDUrrco,"addu.co $rd, $rs1, $rs2",addu.co,,111101..........01100001000.....,0xFC00FFE0,0xF4006100
+ADDUrrci,"addu.ci $rd, $rs1, $rs2",addu.ci,,111101..........01100010000.....,0xFC00FFE0,0xF4006200
+ADDUrrcio,"addu.cio $rd, $rs1, $rs2",addu.cio,,111101..........01100011000.....,0xFC00FFE0,0xF4006300
+SUBUrr,"subu $rd, $rs1, $rs2",subu,,111101..........01100100000.....,0xFC00FFE0,0xF4006400
+SUBUrrco,"subu.co $rd, $rs1, $rs2",subu.co,,111101..........01100101000.....,0xFC00FFE0,0xF4006500
+SUBUrrci,"subu.ci $rd, $rs1, $rs2",subu.ci,,111101..........01100110000.....,0xFC00FFE0,0xF4006600
+SUBUrrcio,"subu.cio $rd, $rs1, $rs2",subu.cio,,111101..........01100111000.....,0xFC00FFE0,0xF4006700
+DIVUrr,"divu $rd, $rs1, $rs2",divu,,111101..........01101000000.....,0xFC00FFE0,0xF4006800
+DIVUrrd,"divu.d $rd, $rs1, $rs2",divu.d,MC88110,111101..........01101001000.....,0xFC00FFE0,0xF4006900
+MULUrr,"mulu $rd, $rs1, $rs2",mulu,MC88110,111101..........01101100000.....,0xFC00FFE0,0xF4006C00
+MULrr,"mul $rd, $rs1, $rs2",mul,NotMC88110,111101..........01101100000.....,0xFC00FFE0,0xF4006C00
+MULUrrd,"mulu.d $rd, $rs1, $rs2",mulu.d,MC88110,111101..........01101101000.....,0xFC00FFE0,0xF4006D00
+ADDrr,"add $rd, $rs1, $rs2",add,,111101..........01110000000.....,0xFC00FFE0,0xF4007000
+ADDrrco,"add.co $rd, $rs1, $rs2",add.co,,111101..........01110001000.....,0xFC00FFE0,0xF4007100
+ADDrrci,"add.ci $rd, $rs1, $rs2",add.ci,,111101..........01110010000.....,0xFC00FFE0,0xF4007200
+ADDrrcio,"add.cio $rd, $rs1, $rs2",add.cio,,111101..........01110011000.....,0xFC00FFE0,0xF4007300
+SUBrr,"sub $rd, $rs1, $rs2",sub,,111101..........01110100000.....,0xFC00FFE0,0xF4007400
+SUBrrco,"sub.co $rd, $rs1, $rs2",sub.co,,111101..........01110101000.....,0xFC00FFE0,0xF4007500
+SUBrrci,"sub.ci $rd, $rs1, $rs2",sub.ci,,111101..........01110110000.....,0xFC00FFE0,0xF4007600
+SUBrrcio,"sub.cio $rd, $rs1, $rs2",sub.cio,,111101..........01110111000.....,0xFC00FFE0,0xF4007700
+DIVSrr,"divs $rd, $rs1, $rs2",divs,MC88110,111101..........01111000000.....,0xFC00FFE0,0xF4007800
+DIVrr,"div $rd, $rs1, $rs2",div,NotMC88110,111101..........01111000000.....,0xFC00FFE0,0xF4007800
+CMPrr,"cmp $rd, $rs1, $rs2",cmp,,111101..........01111100000.....,0xFC00FFE0,0xF4007C00
+CLRrr,"clr $rd, $rs1, $rs2",clr,,111101..........10000000000.....,0xFC00FFE0,0xF4008000
+SETrr,"set $rd, $rs1, $rs2",set,,111101..........10001000000.....,0xFC00FFE0,0xF4008800
+EXTrr,"ext $rd, $rs1, $rs2",ext,,111101..........10010000000.....,0xFC00FFE0,0xF4009000
+EXTUrr,"extu $rd, $rs1, $rs2",extu,,111101..........10011000000.....,0xFC00FFE0,0xF4009800
+MAKrr,"mak $rd, $rs1, $rs2",mak,,111101..........10100000000.....,0xFC00FFE0,0xF400A000
+ROTrr,"rot $rd, $rs1, $rs2",rot,,111101..........10101000000.....,0xFC00FFE0,0xF400A800
+JMP,jmp $rs2,jmp,,111101000000000011000000000.....,0xFFFFFFE0,0xF400C000
+JMPn,jmp.n $rs2,jmp.n,,111101000000000011000100000.....,0xFFFFFFE0,0xF400C400
+JSR,jsr $rs2,jsr,,111101000000000011001000000.....,0xFFFFFFE0,0xF400C800
+JSRn,jsr.n $rs2,jsr.n,,111101000000000011001100000.....,0xFFFFFFE0,0xF400CC00
+FF1r,"ff1 $rd, $rs2",ff1,,111101.....0000011101000000.....,0xFC1FFFE0,0xF400E800
+FF0r,"ff0 $rd, $rs2",ff0,,111101.....0000011101100000.....,0xFC1FFFE0,0xF400EC00
+TBND,"tbnd $rs1, $rs2",tbnd,,11110100000.....11111000000.....,0xFFE0FFE0,0xF400F800
+RTE,rte,rte,,11110100000000001111110000000000,0xFFFFFFFF,0xF400FC00
+ILLOP1,illop1,illop1,,11110100000000001111110000000001,0xFFFFFFFF,0xF400FC01
+ILLOP2,illop2,illop2,,11110100000000001111110000000010,0xFFFFFFFF,0xF400FC02
+ILLOP3,illop3,illop3,,11110100000000001111110000000011,0xFFFFFFFF,0xF400FC03
+TBNDi,"tbnd $rs1, $imm16",tbnd,,11111000000.....................,0xFFE00000,0xF8000000

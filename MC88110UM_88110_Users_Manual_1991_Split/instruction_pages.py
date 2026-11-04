@@ -1,0 +1,81 @@
+"""The instruction descriptions of Section 10.1, one entry per instruction.
+
+(mnemonic, first PDF page, title) as printed in each description's running
+header, which appears only on the first page of the entry. Read from the OCR
+of PDF pages 383-473 and corrected by eye against the page images (the OCR
+renders e.g. "fcmp" as "fem p" and "ld" as "Id"); split-mc88110um.py verifies
+every entry against its page again before using it as a bookmark.
+"""
+
+PDF_PAGE_OF_10_1 = 382          # printed folio 10-1, first page of Section 10
+
+INSTRUCTIONS = [
+    ('add',   383, 'Integer Add'),
+    ('addu',  384, 'Unsigned Integer Add'),
+    ('and',   385, 'Logical AND'),
+    ('bb0',   386, 'Branch On Bit Clear'),
+    ('bb1',   387, 'Branch On Bit Set'),
+    ('bcnd',  388, 'Conditional Branch'),
+    ('br',    390, 'Unconditional Branch'),
+    ('bsr',   391, 'Branch To Subroutine'),
+    ('clr',   392, 'Clear Bit Field'),
+    ('cmp',   394, 'Integer Compare'),
+    ('divs',  396, 'Signed Integer Divide'),
+    ('divu',  397, 'Unsigned Integer Divide'),
+    ('ext',   398, 'Extract Signed Bit Field'),
+    ('extu',  400, 'Extract Unsigned Bit Field'),
+    ('fadd',  402, 'Floating-Point Add'),
+    ('fcmp',  404, 'Floating-Point Compare'),
+    ('fcmpu', 407, 'Unordered Floating-Point Compare'),
+    ('fcvt',  410, 'Convert Floating-Point Precision'),
+    ('fdiv',  411, 'Floating-Point Divide'),
+    ('ff0',   413, 'Find First Bit Clear'),
+    ('ff1',   414, 'Find First Bit Set'),
+    ('fldcr', 415, 'Load From Floating-Point Control Register'),
+    ('flt',   416, 'Convert Integer To Floating-Point'),
+    ('fmul',  417, 'Floating-Point Multiply'),
+    ('fsqrt', 419, 'Floating-Point Square Root'),
+    ('fstcr', 420, 'Store To Floating-Point Control Register'),
+    ('fsub',  421, 'Floating-Point Subtract'),
+    ('fxcr',  423, 'Exchange Floating-Point Control Register'),
+    ('illop', 424, 'Illegal Operation'),
+    ('int',   425, 'Round Floating-Point To Integer'),
+    ('jmp',   426, 'Unconditional Jump'),
+    ('jsr',   427, 'Jump To Subroutine'),
+    ('ld',    428, 'Load Register From Memory'),
+    ('lda',   431, 'Load Address'),
+    ('ldcr',  433, 'Load From Control Register'),
+    ('mak',   434, 'Make Bit Field'),
+    ('mask',  436, 'Logical Mask Immediate'),
+    ('mov',   437, 'Register-To-Register Move'),
+    ('muls',  439, 'Signed Integer Multiply'),
+    ('mulu',  440, 'Unsigned Integer Multiply'),
+    ('nint',  441, 'Floating-Point Round To Nearest Integer'),
+    ('or',    442, 'Logical OR'),
+    ('padd',  443, 'Pixel Add'),
+    ('padds', 444, 'Pixel Add and Saturate'),
+    ('pcmp',  445, 'Pixel Compare'),
+    ('pmul',  446, 'Pixel Multiply'),
+    ('ppack', 447, 'Pixel Truncate, Insert and Pack'),
+    ('prot',  449, 'Pixel Rotate Left'),
+    ('psub',  450, 'Pixel Subtract'),
+    ('psubs', 451, 'Pixel Subtract and Saturate'),
+    ('punpk', 452, 'Pixel Unpack'),
+    ('rot',   453, 'Rotate Register'),
+    ('rte',   454, 'Return From Exception'),
+    ('set',   455, 'Set Bit Field'),
+    ('st',    457, 'Store Register To Memory'),
+    ('stcr',  460, 'Store To Control Register'),
+    ('sub',   461, 'Integer Subtract'),
+    ('subu',  463, 'Unsigned Integer Subtract'),
+    ('tb0',   464, 'Trap On Bit Clear'),
+    ('tb1',   465, 'Trap On Bit Set'),
+    ('tbnd',  466, 'Trap On Bounds Check'),
+    ('tcnd',  467, 'Conditional Trap'),
+    ('trnc',  469, 'Truncate Floating-Point To Integer'),
+    ('xcr',   470, 'Exchange Control Register'),
+    ('xmem',  471, 'Exchange Register With Memory'),
+    ('xor',   473, 'Logical Exclusive OR'),
+]
+
+INSTRUCTION_PAGES = {m: p for m, p, _ in INSTRUCTIONS}
